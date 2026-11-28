@@ -9,6 +9,8 @@ def pytest_addoption(parser):
     parser.addoption("--numerical-backend", choices=[
         "auto", "python", "rust", "rust_jacobian", "rust_trailing"], default=None)
     parser.addoption("--airfoil-cache", choices=["on", "off"], default=None)
+    parser.addoption("--induced-velocity", choices=["einsum", "packed"], default=None)
+    parser.addoption("--early-stop", choices=["on", "off"], default=None)
 
 
 @pytest.fixture
@@ -16,10 +18,16 @@ def numerical_configuration(request):
     config = {}
     backend = request.config.getoption("--numerical-backend")
     cache = request.config.getoption("--airfoil-cache")
+    velocity = request.config.getoption("--induced-velocity")
+    early_stop = request.config.getoption("--early-stop")
     if backend is not None:
         config["backend"] = backend
     if cache is not None:
         config["airfoil_cache"] = cache == "on"
+    if velocity is not None:
+        config["induced_velocity"] = velocity
+    if early_stop is not None:
+        config["early_stop"] = early_stop == "on"
     return config
 
 

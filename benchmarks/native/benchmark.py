@@ -113,7 +113,9 @@ def microbenchmarks(scene, repeat, warmup):
 def worker(args):
     cache = args.cache == "on"
     start = time.perf_counter()
-    scene = Scene(inputs(args.case), backend=args.backend, airfoil_cache=cache)
+    # Keep this suite focused on Rust/cache effects, independent of later solver changes.
+    scene = Scene(inputs(args.case), backend=args.backend, airfoil_cache=cache,
+                  induced_velocity="einsum", early_stop=False)
     construction_ms = (time.perf_counter()-start)*1000
     iterations = []
     result = None
@@ -136,7 +138,8 @@ def worker(args):
     rss_mib = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/(1024**2 if sys.platform == "darwin" else 1024)
     record = {
         "case": args.case, "N": scene._N, "backend": args.backend, "airfoil_cache": cache,
-        "backend_info": info, "construction_ms": construction_ms, "solve": solve_times,
+        "backend_info": info, "solver_info": scene.solver_info,
+        "construction_ms": construction_ms, "solve": solve_times,
         "solver_convergence": scene._solver_convergence,
         "solver_relaxation": scene._solver_relaxation,
         "iterations": iterations[0], "iterations_all_solves": iterations,
@@ -154,23 +157,35 @@ def worker(args):
 
 def source_metadata():
     paths = ["machupX/scene.py", "machupX/airplane.py", "machupX/_numerics.py",
+             "machupX/_induced_velocity.py",
              "machupX/_backends.py", "machupX/_airfoil.py", "setup.py", "rust/Cargo.toml",
              "rust/Cargo.lock", "rust/machupx-core/src/lib.rs", "rust/machupx-python/src/lib.rs",
              "rust/machupx-core/Cargo.toml",
              "rust/machupx-python/Cargo.toml", "rust/machupx-python/pyproject.toml",
              "benchmarks/native/benchmark.py", "benchmarks/native/models.py",
              "benchmarks/rust_assessment/legacy_numpy.py"]
+    packages = {}
+    for name in ("numpy", "scipy", "airfoil_db", "matplotlib", "numpy-stl",
+                 "machupx-native", "maturin", "pytest"):
+        try:
+            packages[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            packages[name] = None
+    try:
+        rustc = subprocess.check_output(["rustc", "--version"], cwd=ROOT, text=True).strip()
+    except FileNotFoundError:
+        rustc = None
     return {
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "source_sha256": {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in paths},
         "python": sys.version, "platform": platform.platform(), "machine": platform.machine(),
-        "rustc": subprocess.check_output(["rustc", "--version"], cwd=ROOT, text=True).strip(),
-        "packages": {name: metadata.version(name) for name in (
-            "numpy", "scipy", "airfoil_db", "matplotlib", "numpy-stl", "machupx-native", "maturin", "pytest")},
+        "rustc": rustc,
+        "packages": packages,
         "thread_settings": {key: os.environ[key] for key in (
             "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")},
         "dtype": "float64", "rust_profile": "release", "initial_guess": "linear",
+        "induced_velocity": "einsum", "early_stop": False,
         "solver_convergence": 1e-10, "timing_scope": "repeated solve_forces; excludes scene construction/import/build",
     }
 

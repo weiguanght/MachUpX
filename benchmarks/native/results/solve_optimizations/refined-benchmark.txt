@@ -1,0 +1,25 @@
+single_N100 python baseline 19.916 ms updates=11
+single_N100 python packed_only 17.176 ms updates=11
+single_N100 python early_stop_only 15.704 ms updates=10
+single_N100 python both 15.576 ms updates=10
+single_N100 rust baseline 9.173 ms updates=11
+single_N100 rust packed_only 9.023 ms updates=11
+single_N100 rust early_stop_only 9.548 ms updates=10
+single_N100 rust both 8.550 ms updates=10
+flying_wing python baseline 53.698 ms updates=16
+flying_wing python packed_only 53.147 ms updates=16
+flying_wing python early_stop_only 48.258 ms updates=15
+flying_wing python both 48.791 ms updates=15
+flying_wing rust baseline 26.041 ms updates=16
+flying_wing rust packed_only 23.472 ms updates=16
+flying_wing rust early_stop_only 21.729 ms updates=15
+flying_wing rust both 21.736 ms updates=15
+database_wing_N200 python baseline 70.461 ms updates=12
+database_wing_N200 python packed_only 67.517 ms updates=12
+database_wing_N200 python early_stop_only 65.794 ms updates=11
+database_wing_N200 python both 63.150 ms updates=11
+database_wing_N200 rust baseline 39.365 ms updates=12
+database_wing_N200 rust packed_only 44.464 ms updates=12
+database_wing_N200 rust early_stop_only 40.323 ms updates=11
+database_wing_N200 rust both 31.563 ms updates=11
+Validated 24 independent runs and 6 archived baselines: /Users/hoto/GitHub/MachUpX/benchmarks/native/results/solve_optimizations/refined

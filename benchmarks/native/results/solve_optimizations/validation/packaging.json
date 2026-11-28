@@ -1,0 +1,86 @@
+{
+  "wheel": ".venv-bench/cache/solver-optimizations/wheels/machupx-2.7.2-py3-none-any.whl",
+  "wheel_sha256": "a684e21e70445e3791d3b4263cb6d6e289534bfa8d5b0dbdb140ddf4470d2759",
+  "module_path": ".venv-bench/cache/solver-optimizations/wheelcheck/machupX/__init__.py",
+  "dependencies": [
+    "Requires-Dist: numpy>=1.18",
+    "Requires-Dist: scipy>=1.4",
+    "Requires-Dist: matplotlib",
+    "Requires-Dist: numpy-stl",
+    "Requires-Dist: airfoil_db>=1.4.3",
+    "Requires-Dist: pytest; extra == \"test\""
+  ],
+  "native_check": "fresh -I process; native imports blocked; base wheel imported from isolated target",
+  "explicit_rust_missing_raises": true,
+  "checks": [
+    {
+      "name": "default_auto",
+      "backend_info": {
+        "requested": "auto",
+        "jacobian": "python",
+        "trailing": "python",
+        "native_api_version": null,
+        "calls": {
+          "jacobian": 10,
+          "trailing": 1
+        },
+        "airfoil_cache": true
+      },
+      "solver_info": {
+        "induced_velocity": "packed",
+        "early_stop": true,
+        "pack_builds": 1,
+        "packed_bytes": 960000,
+        "reference_fallbacks": 0
+      },
+      "gamma_max_abs_diff": 1.4033219031261979e-13,
+      "forces_moments_max_abs_diff": 3.197442310920451e-13
+    },
+    {
+      "name": "packed_only",
+      "backend_info": {
+        "requested": "auto",
+        "jacobian": "python",
+        "trailing": "python",
+        "native_api_version": null,
+        "calls": {
+          "jacobian": 11,
+          "trailing": 1
+        },
+        "airfoil_cache": true
+      },
+      "solver_info": {
+        "induced_velocity": "packed",
+        "early_stop": false,
+        "pack_builds": 1,
+        "packed_bytes": 960000,
+        "reference_fallbacks": 0
+      },
+      "gamma_max_abs_diff": 2.3092638912203256e-14,
+      "forces_moments_max_abs_diff": 1.7763568394002505e-14
+    },
+    {
+      "name": "early_stop_only",
+      "backend_info": {
+        "requested": "auto",
+        "jacobian": "python",
+        "trailing": "python",
+        "native_api_version": null,
+        "calls": {
+          "jacobian": 10,
+          "trailing": 1
+        },
+        "airfoil_cache": true
+      },
+      "solver_info": {
+        "induced_velocity": "einsum",
+        "early_stop": true,
+        "pack_builds": 0,
+        "packed_bytes": 0,
+        "reference_fallbacks": 0
+      },
+      "gamma_max_abs_diff": 1.2434497875801753e-13,
+      "forces_moments_max_abs_diff": 3.0730973321624333e-13
+    }
+  ]
+}

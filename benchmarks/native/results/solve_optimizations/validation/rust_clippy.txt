@@ -1,0 +1,6 @@
+    Checking machupx-core v0.1.0 (/Users/hoto/GitHub/MachUpX/rust/machupx-core)
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling numpy v0.30.0
+    Checking machupx-native v0.1.0 (/Users/hoto/GitHub/MachUpX/rust/machupx-python)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.59s

@@ -19,6 +19,7 @@ from machupX.standard_atmosphere import StandardAtmosphere
 from machupX.exceptions import SolverNotConvergedError, MaxIterationError
 from machupX._backends import NumericalBackend
 from machupX._numerics import JacobianInputs, TrailingInputs
+from machupX._induced_velocity import InducedVelocity
 
 
 class Scene:
@@ -39,13 +40,24 @@ class Scene:
         Reuse airfoil database interpolators (default True). Overrides
         solver.airfoil_cache. Independent of the numerical backend.
 
+    induced_velocity : str, optional
+        "packed" (default) uses a reusable contiguous layout for the induced
+        velocity contraction. "einsum" retains the original contraction.
+        Overrides solver.induced_velocity. Independent of the numerical backend.
+
+    early_stop : bool, optional
+        Stop Newton iterations before Jacobian assembly when the current residual
+        meets convergence (default True). False retains the final legacy update.
+        Overrides solver.early_stop. Independent of induced_velocity.
+
     Raises
     ------
     IOError
         If input filepath or filename is invalid
     """
 
-    def __init__(self, scene_input={}, *, backend=None, airfoil_cache=None):
+    def __init__(self, scene_input={}, *, backend=None, airfoil_cache=None,
+                 induced_velocity=None, early_stop=None):
 
         np.set_printoptions(threshold=1000000, linewidth=10000)
 
@@ -59,7 +71,8 @@ class Scene:
         self._solved = False
 
         # Import information from the input
-        self._load_params(scene_input, backend=backend, airfoil_cache=airfoil_cache)
+        self._load_params(scene_input, backend=backend, airfoil_cache=airfoil_cache,
+                          induced_velocity=induced_velocity, early_stop=early_stop)
 
         # Set the error handling state
         self.set_err_state()
@@ -73,7 +86,20 @@ class Scene:
         return info
 
 
-    def _load_params(self, scene_input, backend=None, airfoil_cache=None):
+    @property
+    def solver_info(self):
+        """Independent solver choices and induced-layout cache counters."""
+        return {
+            "induced_velocity": self._induced_velocity.method,
+            "early_stop": self._early_stop,
+            "pack_builds": self._induced_velocity.builds,
+            "packed_bytes": self._induced_velocity.packed_bytes,
+            "reference_fallbacks": self._induced_velocity.fallbacks,
+        }
+
+
+    def _load_params(self, scene_input, backend=None, airfoil_cache=None,
+                     induced_velocity=None, early_stop=None):
         # Loads JSON object and stores input parameters and aircraft
 
         # File
@@ -97,6 +123,11 @@ class Scene:
         self._airfoil_cache_enabled = solver_params.get("airfoil_cache", True) if airfoil_cache is None else airfoil_cache
         if not isinstance(self._airfoil_cache_enabled, bool):
             raise TypeError("airfoil_cache must be a bool")
+        velocity_method = solver_params.get("induced_velocity", "packed") if induced_velocity is None else induced_velocity
+        self._induced_velocity = InducedVelocity(velocity_method)
+        self._early_stop = solver_params.get("early_stop", True) if early_stop is None else early_stop
+        if not isinstance(self._early_stop, bool):
+            raise TypeError("early_stop must be a bool")
         self._solver_type = solver_params.get("type", "nonlinear")
         self._solver_convergence = solver_params.get("convergence", 1e-10)
         self._solver_relaxation = solver_params.get("relaxation", 1.0)
@@ -341,8 +372,9 @@ class Scene:
             raise RuntimeError("The scene has no aircraft named {0}.".format(airplane_name))
 
         # Update quantities
-        self._N -= deleted_aircraft.get_num_cps()
+        self._N -= deleted_aircraft.N
         self._num_aircraft -= 1
+        self._induced_velocity.invalidate()
 
         # Reinitialize arrays
         if self._num_aircraft != 0:
@@ -353,6 +385,7 @@ class Scene:
 
     def _initialize_storage_arrays(self):
         # Initialize arrays
+        self._induced_velocity.invalidate()
 
         # Section geometry
         self._c_bar = np.zeros(self._N) # Average chord
@@ -457,6 +490,7 @@ class Scene:
         # This speeds up repeated calls to _solve(). This method should be called any time the 
         # geometry is updated, an aircraft is added to the scene, or the position or orientation
         # of an aircraft changes. Note that all calculations occur in the Earth-fixed frame.
+        self._induced_velocity.invalidate()
 
         # Loop through airplanes
         for airplane_object, airplane_slice in zip(self._airplane_objects, self._airplane_slices):
@@ -637,6 +671,7 @@ class Scene:
         # Preserve the positive-denominator numerical cutoff (1e-13), independent
         # of the configurable impingement-warning threshold.
         # The first axis is the control point; the second is the horseshoe vortex.
+        self._induced_velocity.invalidate()
         self._V_ji, _ = self._backend.trailing(TrailingInputs(
             n=self._N,
             warning_threshold=self._impingement_threshold,
@@ -741,8 +776,7 @@ class Scene:
 
     def _calc_v_i(self):
         # Determines the local velocity at each control point
-        self._v_i = self._v_inf_and_rot+np.einsum('ijk,j->ik', self._V_ji, self._gamma)
-        #self._v_i = self._v_inf+(self._V_ji.transpose((2,0,1))@self._gamma).T
+        self._v_i = self._v_inf_and_rot+self._induced_velocity.evaluate(self._V_ji, self._gamma)
 
     
     def _get_section_lift(self):
@@ -872,6 +906,14 @@ class Scene:
             # Get residual vector (calculates alpha, V_i, CL, etc... for us)
             R = self._lifting_line_residual(self._gamma)
             error = np.linalg.norm(R)
+
+            # The residual already refreshed all section/velocity properties.
+            # Do not assemble/factor another Jacobian or perturb a converged gamma.
+            if self._early_stop and error <= self._solver_convergence:
+                if verbose:
+                    print("{0:<20}{1:<20}".format(iteration, error))
+                    print("Nonlinear solver successfully converged. Final error: {0}".format(error))
+                return time.time()-self._nonlinear_start_time
 
             # Only matrix assembly is backend-specific; residuals/Newton/LAPACK stay here.
             self._backend.jacobian(JacobianInputs(

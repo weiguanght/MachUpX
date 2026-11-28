@@ -4,6 +4,11 @@
 
 默认 `auto`：安装扩展时两个内核用 Rust，未安装时用 NumPy。显式 Rust 模式不回退。几何、残差、Newton 流程、配平、导数和 NumPy/LAPACK 求解保留。
 
+第二轮增加独立的 `induced_velocity="packed"` 和 `early_stop=True`，默认启用。
+首轮基准固定关闭这两项，下面的首轮数据保留不变。
+第二轮的正式基准使用 [solve_optimizations.py](solve_optimizations.py)，分别对比基线、仅布局、仅提前退出和组合。
+[第二轮完整验收与性能结果](SOLVE_OPTIMIZATIONS.md)：全套 387 项通过，80 路独立进程对比；Rust 单机 N200/400/800 的组合耗时降低约 15–16%。
+
 ## 1. 已实施的接口
 
 | 文件 | 职责 |
@@ -23,20 +28,23 @@
 ```python
 import machupX as MX
 
-scene = MX.Scene(scene_input, backend="auto", airfoil_cache=True)
+scene = MX.Scene(scene_input, backend="auto", airfoil_cache=True,
+                 induced_velocity="packed", early_stop=True)
 forces = scene.solve_forces()
 print(scene.backend_info)
+print(scene.solver_info)
 
 # 独立对照原数值路径
-reference = MX.Scene(scene_input, backend="python", airfoil_cache=False)
+reference = MX.Scene(scene_input, backend="python", airfoil_cache=False,
+                     induced_velocity="einsum", early_stop=False)
 ```
 
 可选模式为 `python`、`rust_jacobian`、`rust_trailing`、`rust`、`auto`。
-构造参数优先于 `solver.backend` 和 `solver.airfoil_cache`。CLI 直接读取这两个 JSON 配置。
+构造参数优先于同名 `solver` 配置。CLI 直接读取后端、缓存和两个求解优化配置。
 
 [安装与完整使用说明](../../docs/source/rust_backend.rst)
 
-## 2. 正确性验收
+## 2. 首轮正确性验收
 
 - 默认自动收集 **221 项测试全部通过**：原有 63 项 + 新增 158 项。
 - 原有 63 项在下列 **7 种配置**中逐组通过。每组都包括真实 CLI 子进程。
@@ -168,6 +176,9 @@ cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnin
 
 # 逐进程、逐模式性能对照；需先安装正式 Rust 扩展
 .venv-bench/bin/python -B benchmarks/native/benchmark.py --repeat 7 --warmup 2
+
+# 第二轮：分别验证两项求解优化，再验证组合，不混入 BLAS 多线程收益
+.venv-bench/bin/python -B benchmarks/native/solve_optimizations.py --repeat 7 --warmup 2
 ```
 
 [基准程序](benchmark.py)
