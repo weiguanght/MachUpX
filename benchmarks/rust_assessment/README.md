@@ -8,7 +8,7 @@
 - 尾涡影响矩阵：替换组装语句，保留尾涡方向计算、修正开关和翼型查询。
 - 翼型插值缓存：独立实验开关，不计入 Rust 的语言替换收益。
 
-[完整评估报告](ASSESSMENT.md)
+[完整评估报告](00_rust_feasibility_assessment.md)
 
 已完成：7 项纯 Rust 测试、33 项独立对照测试。只替换 Jacobian、只替换尾涡、组合替换、缓存与 Rust 组合四个模式，分别通过全部 63 项原有回归，均包括 CLI。Clippy 在禁止 warnings 条件下通过。
 

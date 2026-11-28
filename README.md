@@ -25,9 +25,10 @@ solves remain in Python/NumPy. Airfoil interpolation caching is independent of R
 The independent `lazy_jacobian`, `airfoil_batch`, and `airfoil_span_cache` options
 defer unnecessary Newton preparation, batch database finite-difference queries,
 and reuse fixed span interpolation weights. Set each option to `False` to compare
-it with the preceding implementation. See the [independent evaluation](benchmarks/native/QUERY_OPTIMIZATIONS.md).
+it with the preceding implementation. See the [independent evaluation](benchmarks/native/03_lazy_jacobian_and_airfoil_queries.md).
 
-See [backend installation, configuration and independent tests](docs/source/rust_backend.rst).
+See [backend installation, configuration and independent tests](docs/source/rust_backend.rst)
+and the [assessment and three optimization reports](benchmarks/native/README.md).
 
 Check out our introduction video [here](https://youtu.be/KLZWTqD8GhM).
 

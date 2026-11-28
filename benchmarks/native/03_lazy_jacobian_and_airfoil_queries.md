@@ -1,4 +1,6 @@
-# 延迟 Jacobian 准备与翼型系数查询优化
+# 第三轮：延迟 Jacobian 准备与翼型系数查询优化
+
+[报告目录](README.md)
 
 本轮基于 `ea21cb9`，实现三个独立开关：`lazy_jacobian`、`airfoil_batch`、`airfoil_span_cache`。
 三个开关默认启用，构造参数优先于同名 `solver` JSON 配置；可以逐项关闭对照。
