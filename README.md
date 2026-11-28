@@ -28,7 +28,20 @@ and reuse fixed span interpolation weights. Set each option to `False` to compar
 it with the preceding implementation. See the [independent evaluation](benchmarks/native/03_lazy_jacobian_and_airfoil_queries.md).
 
 See [backend installation, configuration and independent tests](docs/source/rust_backend.rst)
-and the [assessment and three optimization reports](benchmarks/native/README.md).
+and the [assessment and optimization reports](benchmarks/native/README.md).
+
+### Independent operating-point and design scans
+
+`SweepRunner` reuses one Scene per process for fixed-geometry state/control
+scans, retaining its workers between batches. `run_design_sweeps` parallelizes
+geometries and reuses each Scene across that design's points. Both preserve
+input order and start each independent point from the original input and a
+linear initial guess. Use `workers=1` for serial reuse; parallel execution uses
+spawn processes and requires a main guard. No new runtime dependencies are needed.
+
+See the [scan API and resource guidance](docs/source/multiprocessing.md),
+[runnable example](examples/reusable_sweeps.py) and
+[independent throughput benchmark](benchmarks/native/sweep_throughput.py).
 
 Check out our introduction video [here](https://youtu.be/KLZWTqD8GhM).
 

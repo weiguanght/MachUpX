@@ -1,0 +1,1442 @@
+[
+  {
+    "utc": "2026-11-28T18:01:46.953758+00:00",
+    "uptime": "2:01  up  1:28, 1 user, load averages: 3.41 3.26 3.19",
+    "top_cpu": [
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 26.8,
+        "rss_kib": 697348,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 11.5,
+        "rss_kib": 117176,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 649,
+        "ppid": 1,
+        "cpu_percent": 11.4,
+        "rss_kib": 114044,
+        "executable": "/Applications/RustDesk.app/Contents/MacOS/RustDesk"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 6.3,
+        "rss_kib": 78676,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 544,
+        "ppid": 1,
+        "cpu_percent": 4.4,
+        "rss_kib": 13572,
+        "executable": "/usr/libexec/replayd"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 2.0,
+        "rss_kib": 144612,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 1054,
+        "ppid": 1,
+        "cpu_percent": 2.0,
+        "rss_kib": 47124,
+        "executable": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 1.8,
+        "rss_kib": 29828,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      },
+      {
+        "pid": 713,
+        "ppid": 1,
+        "cpu_percent": 1.5,
+        "rss_kib": 5672,
+        "executable": "adb"
+      },
+      {
+        "pid": 591,
+        "ppid": 1,
+        "cpu_percent": 1.2,
+        "rss_kib": 7704,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 613,
+        "ppid": 1,
+        "cpu_percent": 1.2,
+        "rss_kib": 57104,
+        "executable": "/Applications/Loon.app/Contents/MacOS/Loon"
+      },
+      {
+        "pid": 1318,
+        "ppid": 651,
+        "cpu_percent": 0.8,
+        "rss_kib": 17508,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex-code-mode-host"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:05:25.841984+00:00",
+    "uptime": "2:05  up  1:31, 1 user, load averages: 3.31 3.23 3.18",
+    "top_cpu": [
+      {
+        "pid": 30639,
+        "ppid": 29333,
+        "cpu_percent": 99.5,
+        "rss_kib": 243768,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 9.7,
+        "rss_kib": 117412,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 649,
+        "ppid": 1,
+        "cpu_percent": 8.8,
+        "rss_kib": 113836,
+        "executable": "/Applications/RustDesk.app/Contents/MacOS/RustDesk"
+      },
+      {
+        "pid": 31221,
+        "ppid": 31220,
+        "cpu_percent": 8.8,
+        "rss_kib": 11412,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 544,
+        "ppid": 1,
+        "cpu_percent": 4.3,
+        "rss_kib": 13588,
+        "executable": "/usr/libexec/replayd"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 4.3,
+        "rss_kib": 84044,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 2.8,
+        "rss_kib": 147060,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 2.8,
+        "rss_kib": 646520,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 31220,
+        "ppid": 651,
+        "cpu_percent": 2.8,
+        "rss_kib": 1312,
+        "executable": "/bin/zsh"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 1.7,
+        "rss_kib": 29576,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      },
+      {
+        "pid": 713,
+        "ppid": 1,
+        "cpu_percent": 1.5,
+        "rss_kib": 5724,
+        "executable": "adb"
+      },
+      {
+        "pid": 1054,
+        "ppid": 1,
+        "cpu_percent": 1.3,
+        "rss_kib": 46900,
+        "executable": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:07:01.229292+00:00",
+    "uptime": "2:07  up  1:33, 1 user, load averages: 3.91 3.53 3.31",
+    "top_cpu": [
+      {
+        "pid": 30639,
+        "ppid": 29333,
+        "cpu_percent": 97.3,
+        "rss_kib": 364796,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 40.6,
+        "rss_kib": 690604,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 649,
+        "ppid": 1,
+        "cpu_percent": 14.8,
+        "rss_kib": 114136,
+        "executable": "/Applications/RustDesk.app/Contents/MacOS/RustDesk"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 11.9,
+        "rss_kib": 117452,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 7.4,
+        "rss_kib": 83464,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 6.0,
+        "rss_kib": 31500,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 5.2,
+        "rss_kib": 141676,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 544,
+        "ppid": 1,
+        "cpu_percent": 4.9,
+        "rss_kib": 13592,
+        "executable": "/usr/libexec/replayd"
+      },
+      {
+        "pid": 1054,
+        "ppid": 1,
+        "cpu_percent": 2.4,
+        "rss_kib": 47192,
+        "executable": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService"
+      },
+      {
+        "pid": 32017,
+        "ppid": 1,
+        "cpu_percent": 2.3,
+        "rss_kib": 12140,
+        "executable": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared"
+      },
+      {
+        "pid": 613,
+        "ppid": 1,
+        "cpu_percent": 2.1,
+        "rss_kib": 57352,
+        "executable": "/Applications/Loon.app/Contents/MacOS/Loon"
+      },
+      {
+        "pid": 32016,
+        "ppid": 1,
+        "cpu_percent": 2.1,
+        "rss_kib": 11976,
+        "executable": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:09:09.308296+00:00",
+    "uptime": "2:09  up  1:35, 1 user, load averages: 4.12 3.65 3.38",
+    "top_cpu": [
+      {
+        "pid": 30639,
+        "ppid": 29333,
+        "cpu_percent": 98.5,
+        "rss_kib": 511100,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 26.3,
+        "rss_kib": 712176,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 19.8,
+        "rss_kib": 118504,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 33153,
+        "ppid": 33151,
+        "cpu_percent": 18.3,
+        "rss_kib": 11400,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 649,
+        "ppid": 1,
+        "cpu_percent": 12.2,
+        "rss_kib": 113844,
+        "executable": "/Applications/RustDesk.app/Contents/MacOS/RustDesk"
+      },
+      {
+        "pid": 683,
+        "ppid": 623,
+        "cpu_percent": 11.3,
+        "rss_kib": 270184,
+        "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 5.3,
+        "rss_kib": 90960,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 544,
+        "ppid": 1,
+        "cpu_percent": 4.6,
+        "rss_kib": 13628,
+        "executable": "/usr/libexec/replayd"
+      },
+      {
+        "pid": 1,
+        "ppid": 0,
+        "cpu_percent": 3.9,
+        "rss_kib": 20456,
+        "executable": "/sbin/launchd"
+      },
+      {
+        "pid": 33151,
+        "ppid": 651,
+        "cpu_percent": 3.3,
+        "rss_kib": 1240,
+        "executable": "/bin/zsh"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 3.2,
+        "rss_kib": 146752,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 2.8,
+        "rss_kib": 29612,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:15:46.941839+00:00",
+    "uptime": "2:15  up  1:42, 1 user, load averages: 3.24 3.83 3.65",
+    "top_cpu": [
+      {
+        "pid": 36707,
+        "ppid": 36516,
+        "cpu_percent": 100.0,
+        "rss_kib": 527024,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 36705,
+        "ppid": 36516,
+        "cpu_percent": 98.9,
+        "rss_kib": 526596,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 37134,
+        "ppid": 37132,
+        "cpu_percent": 14.5,
+        "rss_kib": 11500,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 649,
+        "ppid": 1,
+        "cpu_percent": 9.4,
+        "rss_kib": 113968,
+        "executable": "/Applications/RustDesk.app/Contents/MacOS/RustDesk"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 8.0,
+        "rss_kib": 115832,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 5.0,
+        "rss_kib": 146708,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 544,
+        "ppid": 1,
+        "cpu_percent": 3.7,
+        "rss_kib": 13640,
+        "executable": "/usr/libexec/replayd"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 3.1,
+        "rss_kib": 636976,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 3.0,
+        "rss_kib": 99136,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 37132,
+        "ppid": 651,
+        "cpu_percent": 2.8,
+        "rss_kib": 1352,
+        "executable": "/bin/zsh"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 1.2,
+        "rss_kib": 30108,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      },
+      {
+        "pid": 1054,
+        "ppid": 1,
+        "cpu_percent": 1.2,
+        "rss_kib": 46976,
+        "executable": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:18:13.771368+00:00",
+    "uptime": "2:18  up  1:44, 1 user, load averages: 3.25 3.62 3.59",
+    "top_cpu": [
+      {
+        "pid": 37204,
+        "ppid": 29333,
+        "cpu_percent": 100.1,
+        "rss_kib": 249400,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 38435,
+        "ppid": 38434,
+        "cpu_percent": 12.3,
+        "rss_kib": 11476,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 649,
+        "ppid": 1,
+        "cpu_percent": 8.9,
+        "rss_kib": 113988,
+        "executable": "/Applications/RustDesk.app/Contents/MacOS/RustDesk"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 8.7,
+        "rss_kib": 115816,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 38434,
+        "ppid": 651,
+        "cpu_percent": 6.5,
+        "rss_kib": 1204,
+        "executable": "/bin/zsh"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 4.8,
+        "rss_kib": 32140,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 4.5,
+        "rss_kib": 150536,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 544,
+        "ppid": 1,
+        "cpu_percent": 4.2,
+        "rss_kib": 13632,
+        "executable": "/usr/libexec/replayd"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 2.8,
+        "rss_kib": 100016,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 1.9,
+        "rss_kib": 647228,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 1054,
+        "ppid": 1,
+        "cpu_percent": 1.2,
+        "rss_kib": 46976,
+        "executable": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService"
+      },
+      {
+        "pid": 246,
+        "ppid": 1,
+        "cpu_percent": 0.8,
+        "rss_kib": 12180,
+        "executable": "/usr/libexec/airportd"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:29:55.735004+00:00",
+    "uptime": "2:29  up  1:56, 1 user, load averages: 245.46 67.52 27.17",
+    "top_cpu": [
+      {
+        "pid": 44395,
+        "ppid": 44387,
+        "cpu_percent": 72.0,
+        "rss_kib": 21904,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/logd"
+      },
+      {
+        "pid": 44387,
+        "ppid": 1,
+        "cpu_percent": 42.2,
+        "rss_kib": 27800,
+        "executable": "launchd_sim"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 38.0,
+        "rss_kib": 756532,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 91,
+        "ppid": 1,
+        "cpu_percent": 31.6,
+        "rss_kib": 8448,
+        "executable": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd"
+      },
+      {
+        "pid": 45405,
+        "ppid": 45399,
+        "cpu_percent": 22.2,
+        "rss_kib": 11604,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 44304,
+        "ppid": 29333,
+        "cpu_percent": 21.8,
+        "rss_kib": 510624,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 45082,
+        "ppid": 44864,
+        "cpu_percent": 18.3,
+        "rss_kib": 301204,
+        "executable": ".theos/daily-incremental-20261129.k1nbt2eg/debug/daily-asan-final"
+      },
+      {
+        "pid": 519,
+        "ppid": 1,
+        "cpu_percent": 14.4,
+        "rss_kib": 62168,
+        "executable": "/System/Library/CoreServices/ReportCrash"
+      },
+      {
+        "pid": 44534,
+        "ppid": 44387,
+        "cpu_percent": 14.3,
+        "rss_kib": 82584,
+        "executable": "(healthappd)"
+      },
+      {
+        "pid": 649,
+        "ppid": 1,
+        "cpu_percent": 12.2,
+        "rss_kib": 114020,
+        "executable": "/Applications/RustDesk.app/Contents/MacOS/RustDesk"
+      },
+      {
+        "pid": 598,
+        "ppid": 1,
+        "cpu_percent": 11.9,
+        "rss_kib": 264968,
+        "executable": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 11.2,
+        "rss_kib": 115916,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:31:37.977682+00:00",
+    "uptime": "2:31  up  1:57, 1 user, load averages: 47.56 50.23 25.15",
+    "top_cpu": [
+      {
+        "pid": 649,
+        "ppid": 1,
+        "cpu_percent": 11.4,
+        "rss_kib": 113996,
+        "executable": "/Applications/RustDesk.app/Contents/MacOS/RustDesk"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 10.1,
+        "rss_kib": 117280,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 544,
+        "ppid": 1,
+        "cpu_percent": 4.6,
+        "rss_kib": 13652,
+        "executable": "/usr/libexec/replayd"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 4.4,
+        "rss_kib": 103628,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 4.1,
+        "rss_kib": 647284,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 3.5,
+        "rss_kib": 149256,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 2.7,
+        "rss_kib": 31080,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      },
+      {
+        "pid": 1054,
+        "ppid": 1,
+        "cpu_percent": 1.5,
+        "rss_kib": 46972,
+        "executable": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService"
+      },
+      {
+        "pid": 196,
+        "ppid": 1,
+        "cpu_percent": 0.7,
+        "rss_kib": 27180,
+        "executable": "/usr/sbin/coreaudiod"
+      },
+      {
+        "pid": 613,
+        "ppid": 1,
+        "cpu_percent": 0.7,
+        "rss_kib": 58524,
+        "executable": "/Applications/Loon.app/Contents/MacOS/Loon"
+      },
+      {
+        "pid": 1318,
+        "ppid": 651,
+        "cpu_percent": 0.7,
+        "rss_kib": 17740,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex-code-mode-host"
+      },
+      {
+        "pid": 246,
+        "ppid": 1,
+        "cpu_percent": 0.4,
+        "rss_kib": 12216,
+        "executable": "/usr/libexec/airportd"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:34:11.726530+00:00",
+    "uptime": "2:34  up 2 hrs, 1 user, load averages: 5.77 31.28 21.46",
+    "top_cpu": [
+      {
+        "pid": 47302,
+        "ppid": 823,
+        "cpu_percent": 21.5,
+        "rss_kib": 27596,
+        "executable": "/usr/local/bin/gh"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 11.6,
+        "rss_kib": 117448,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 649,
+        "ppid": 1,
+        "cpu_percent": 11.5,
+        "rss_kib": 113976,
+        "executable": "/Applications/RustDesk.app/Contents/MacOS/RustDesk"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 8.6,
+        "rss_kib": 106668,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 7.7,
+        "rss_kib": 714700,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 6.5,
+        "rss_kib": 31084,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      },
+      {
+        "pid": 544,
+        "ppid": 1,
+        "cpu_percent": 4.4,
+        "rss_kib": 13660,
+        "executable": "/usr/libexec/replayd"
+      },
+      {
+        "pid": 47303,
+        "ppid": 651,
+        "cpu_percent": 3.7,
+        "rss_kib": 1368,
+        "executable": "/bin/zsh"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 3.0,
+        "rss_kib": 148568,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 1054,
+        "ppid": 1,
+        "cpu_percent": 2.3,
+        "rss_kib": 46976,
+        "executable": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService"
+      },
+      {
+        "pid": 246,
+        "ppid": 1,
+        "cpu_percent": 1.6,
+        "rss_kib": 12284,
+        "executable": "/usr/libexec/airportd"
+      },
+      {
+        "pid": 713,
+        "ppid": 1,
+        "cpu_percent": 1.6,
+        "rss_kib": 6132,
+        "executable": "adb"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:35:23.633844+00:00",
+    "uptime": "2:35  up  2:01, 1 user, load averages: 3.75 25.34 19.98",
+    "top_cpu": [
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 7.8,
+        "rss_kib": 117796,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 6.9,
+        "rss_kib": 31172,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      },
+      {
+        "pid": 47615,
+        "ppid": 47614,
+        "cpu_percent": 6.2,
+        "rss_kib": 13592,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 47616,
+        "ppid": 47614,
+        "cpu_percent": 6.1,
+        "rss_kib": 11268,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 5.4,
+        "rss_kib": 149532,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 4.8,
+        "rss_kib": 680044,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 4.6,
+        "rss_kib": 107028,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 47614,
+        "ppid": 651,
+        "cpu_percent": 2.4,
+        "rss_kib": 1228,
+        "executable": "/bin/zsh"
+      },
+      {
+        "pid": 713,
+        "ppid": 1,
+        "cpu_percent": 1.4,
+        "rss_kib": 6132,
+        "executable": "adb"
+      },
+      {
+        "pid": 613,
+        "ppid": 1,
+        "cpu_percent": 1.2,
+        "rss_kib": 58728,
+        "executable": "/Applications/Loon.app/Contents/MacOS/Loon"
+      },
+      {
+        "pid": 607,
+        "ppid": 1,
+        "cpu_percent": 0.9,
+        "rss_kib": 4952,
+        "executable": "/usr/libexec/taskgated"
+      },
+      {
+        "pid": 591,
+        "ppid": 1,
+        "cpu_percent": 0.7,
+        "rss_kib": 7848,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:35:54.471682+00:00",
+    "uptime": "2:35  up  2:02, 1 user, load averages: 29.96 28.57 21.32",
+    "top_cpu": [
+      {
+        "pid": 48553,
+        "ppid": 48501,
+        "cpu_percent": 72.7,
+        "rss_kib": 47008,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd"
+      },
+      {
+        "pid": 48527,
+        "ppid": 48501,
+        "cpu_percent": 41.3,
+        "rss_kib": 59244,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/locationd"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 31.1,
+        "rss_kib": 665780,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 48658,
+        "ppid": 48501,
+        "cpu_percent": 27.1,
+        "rss_kib": 28896,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/GeoServices.framework/geod"
+      },
+      {
+        "pid": 48576,
+        "ppid": 48501,
+        "cpu_percent": 26.5,
+        "rss_kib": 26056,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/lsd"
+      },
+      {
+        "pid": 48520,
+        "ppid": 48501,
+        "cpu_percent": 25.8,
+        "rss_kib": 55664,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/identityservicesd"
+      },
+      {
+        "pid": 48568,
+        "ppid": 48501,
+        "cpu_percent": 17.1,
+        "rss_kib": 9504,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/sbin/cfprefsd"
+      },
+      {
+        "pid": 48664,
+        "ppid": 48501,
+        "cpu_percent": 16.8,
+        "rss_kib": 18980,
+        "executable": "/usr/libexec/pkd"
+      },
+      {
+        "pid": 48601,
+        "ppid": 48501,
+        "cpu_percent": 15.0,
+        "rss_kib": 44780,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/profiled"
+      },
+      {
+        "pid": 48644,
+        "ppid": 48501,
+        "cpu_percent": 14.2,
+        "rss_kib": 40720,
+        "executable": "/usr/libexec/siriknowledged"
+      },
+      {
+        "pid": 48516,
+        "ppid": 48501,
+        "cpu_percent": 13.9,
+        "rss_kib": 11776,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed"
+      },
+      {
+        "pid": 47632,
+        "ppid": 47625,
+        "cpu_percent": 13.5,
+        "rss_kib": 528560,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:36:24.750220+00:00",
+    "uptime": "2:36  up  2:02, 1 user, load averages: 44.75 33.14 23.28",
+    "top_cpu": [
+      {
+        "pid": 48786,
+        "ppid": 48763,
+        "cpu_percent": 97.2,
+        "rss_kib": 527924,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 48787,
+        "ppid": 48763,
+        "cpu_percent": 96.7,
+        "rss_kib": 527720,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 48576,
+        "ppid": 48501,
+        "cpu_percent": 70.1,
+        "rss_kib": 45264,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/lsd"
+      },
+      {
+        "pid": 48904,
+        "ppid": 48895,
+        "cpu_percent": 61.1,
+        "rss_kib": 45716,
+        "executable": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+      },
+      {
+        "pid": 48553,
+        "ppid": 48501,
+        "cpu_percent": 45.0,
+        "rss_kib": 95472,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd"
+      },
+      {
+        "pid": 10245,
+        "ppid": 1,
+        "cpu_percent": 30.4,
+        "rss_kib": 19060,
+        "executable": "/usr/libexec/diagnosticd"
+      },
+      {
+        "pid": 48577,
+        "ppid": 48501,
+        "cpu_percent": 29.8,
+        "rss_kib": 17836,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/containermanagerd"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 13.4,
+        "rss_kib": 117416,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 9.7,
+        "rss_kib": 106936,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 8.4,
+        "rss_kib": 659744,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 48524,
+        "ppid": 48501,
+        "cpu_percent": 6.1,
+        "rss_kib": 60320,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/backboardd"
+      },
+      {
+        "pid": 91,
+        "ppid": 1,
+        "cpu_percent": 5.9,
+        "rss_kib": 9008,
+        "executable": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:36:55.922698+00:00",
+    "uptime": "2:36  up  2:03, 1 user, load averages: 175.34 64.78 35.02",
+    "top_cpu": [
+      {
+        "pid": 48553,
+        "ppid": 48501,
+        "cpu_percent": 88.9,
+        "rss_kib": 257128,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd"
+      },
+      {
+        "pid": 48505,
+        "ppid": 48501,
+        "cpu_percent": 46.6,
+        "rss_kib": 241372,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/SpringBoard.app/SpringBoard"
+      },
+      {
+        "pid": 49177,
+        "ppid": 48501,
+        "cpu_percent": 32.6,
+        "rss_kib": 75260,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ScreenTimeCore.framework/ScreenTimeAgent"
+      },
+      {
+        "pid": 48882,
+        "ppid": 48501,
+        "cpu_percent": 20.6,
+        "rss_kib": 54552,
+        "executable": "assetsd"
+      },
+      {
+        "pid": 48940,
+        "ppid": 48501,
+        "cpu_percent": 19.9,
+        "rss_kib": 21892,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/installd"
+      },
+      {
+        "pid": 49033,
+        "ppid": 48501,
+        "cpu_percent": 19.2,
+        "rss_kib": 74056,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/Applications/MobileCal.app/PlugIns/CalendarWidgetExtension.appex/CalendarWidgetExtension"
+      },
+      {
+        "pid": 49213,
+        "ppid": 48501,
+        "cpu_percent": 18.7,
+        "rss_kib": 2900,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/FamilyControls.framework/FamilyControlsAgent"
+      },
+      {
+        "pid": 49054,
+        "ppid": 48501,
+        "cpu_percent": 18.3,
+        "rss_kib": 108712,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/Applications/PosterBoard.app/PosterBoard"
+      },
+      {
+        "pid": 48578,
+        "ppid": 48501,
+        "cpu_percent": 17.3,
+        "rss_kib": 32932,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Metal.framework/XPCServices/MTLCompilerService.xpc/MTLCompilerService"
+      },
+      {
+        "pid": 49061,
+        "ppid": 48501,
+        "cpu_percent": 17.0,
+        "rss_kib": 104904,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/Applications/SleepWidgetContainer.app/PlugIns/SleepWidgetExtension.appex/SleepWidgetExtension"
+      },
+      {
+        "pid": 49072,
+        "ppid": 48501,
+        "cpu_percent": 16.3,
+        "rss_kib": 79448,
+        "executable": "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Resources/RuntimeRoot/Applications/PeopleViewService.app/PlugIns/PeopleWidget_iOSExtension.appex/PeopleWidget_iOSExtension"
+      },
+      {
+        "pid": 48786,
+        "ppid": 48763,
+        "cpu_percent": 16.1,
+        "rss_kib": 528392,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:37:26.105336+00:00",
+    "uptime": "2:37  up  2:03, 1 user, load averages: 172.96 77.15 40.68",
+    "top_cpu": [
+      {
+        "pid": 48787,
+        "ppid": 48763,
+        "cpu_percent": 99.6,
+        "rss_kib": 528716,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 48786,
+        "ppid": 48763,
+        "cpu_percent": 99.2,
+        "rss_kib": 528684,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 114,
+        "ppid": 1,
+        "cpu_percent": 9.7,
+        "rss_kib": 38672,
+        "executable": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds"
+      },
+      {
+        "pid": 49522,
+        "ppid": 47614,
+        "cpu_percent": 7.6,
+        "rss_kib": 11380,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 6.9,
+        "rss_kib": 117388,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 3.5,
+        "rss_kib": 109432,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 3.4,
+        "rss_kib": 674560,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 48763,
+        "ppid": 47615,
+        "cpu_percent": 1.2,
+        "rss_kib": 102916,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 251,
+        "ppid": 1,
+        "cpu_percent": 0.7,
+        "rss_kib": 346948,
+        "executable": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores"
+      },
+      {
+        "pid": 613,
+        "ppid": 1,
+        "cpu_percent": 0.6,
+        "rss_kib": 58780,
+        "executable": "/Applications/Loon.app/Contents/MacOS/Loon"
+      },
+      {
+        "pid": 607,
+        "ppid": 1,
+        "cpu_percent": 0.5,
+        "rss_kib": 4964,
+        "executable": "/usr/libexec/taskgated"
+      },
+      {
+        "pid": 591,
+        "ppid": 1,
+        "cpu_percent": 0.3,
+        "rss_kib": 7884,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:37:56.242120+00:00",
+    "uptime": "2:37  up  2:04, 1 user, load averages: 106.19 70.13 39.40",
+    "top_cpu": [
+      {
+        "pid": 49556,
+        "ppid": 47615,
+        "cpu_percent": 100.0,
+        "rss_kib": 509996,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 49779,
+        "ppid": 47614,
+        "cpu_percent": 11.5,
+        "rss_kib": 11340,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 9.3,
+        "rss_kib": 117396,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 8.2,
+        "rss_kib": 109116,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 6.1,
+        "rss_kib": 677500,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 741,
+        "ppid": 1,
+        "cpu_percent": 3.6,
+        "rss_kib": 33244,
+        "executable": "/Library/SystemExtensions/67E9D6D0-25AB-4C51-9D1E-18C72089094C/com.loon.Loon.LoonTunnelExtension.systemextension/Contents/MacOS/com.loon.Loon.LoonTunnelExtension"
+      },
+      {
+        "pid": 114,
+        "ppid": 1,
+        "cpu_percent": 1.9,
+        "rss_kib": 38740,
+        "executable": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds"
+      },
+      {
+        "pid": 651,
+        "ppid": 623,
+        "cpu_percent": 1.8,
+        "rss_kib": 156808,
+        "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+      },
+      {
+        "pid": 613,
+        "ppid": 1,
+        "cpu_percent": 0.8,
+        "rss_kib": 58900,
+        "executable": "/Applications/Loon.app/Contents/MacOS/Loon"
+      },
+      {
+        "pid": 251,
+        "ppid": 1,
+        "cpu_percent": 0.5,
+        "rss_kib": 345828,
+        "executable": "/System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores"
+      },
+      {
+        "pid": 607,
+        "ppid": 1,
+        "cpu_percent": 0.4,
+        "rss_kib": 4800,
+        "executable": "/usr/libexec/taskgated"
+      },
+      {
+        "pid": 85,
+        "ppid": 1,
+        "cpu_percent": 0.1,
+        "rss_kib": 33784,
+        "executable": "/usr/libexec/logd"
+      }
+    ]
+  },
+  {
+    "utc": "2026-11-28T18:38:26.359875+00:00",
+    "uptime": "2:38  up  2:04, 1 user, load averages: 65.54 63.72 38.14",
+    "top_cpu": [
+      {
+        "pid": 49556,
+        "ppid": 47615,
+        "cpu_percent": 101.0,
+        "rss_kib": 496944,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 50072,
+        "ppid": 47614,
+        "cpu_percent": 10.8,
+        "rss_kib": 11276,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 154,
+        "ppid": 1,
+        "cpu_percent": 7.3,
+        "rss_kib": 117388,
+        "executable": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+      },
+      {
+        "pid": 735,
+        "ppid": 683,
+        "cpu_percent": 3.7,
+        "rss_kib": 109328,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)"
+      },
+      {
+        "pid": 755,
+        "ppid": 683,
+        "cpu_percent": 3.6,
+        "rss_kib": 671108,
+        "executable": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)"
+      },
+      {
+        "pid": 49859,
+        "ppid": 1,
+        "cpu_percent": 0.5,
+        "rss_kib": 14500,
+        "executable": "/usr/sbin/bluetoothd"
+      },
+      {
+        "pid": 607,
+        "ppid": 1,
+        "cpu_percent": 0.4,
+        "rss_kib": 4800,
+        "executable": "/usr/libexec/taskgated"
+      },
+      {
+        "pid": 1,
+        "ppid": 0,
+        "cpu_percent": 0.1,
+        "rss_kib": 20768,
+        "executable": "/sbin/launchd"
+      },
+      {
+        "pid": 591,
+        "ppid": 1,
+        "cpu_percent": 0.1,
+        "rss_kib": 7896,
+        "executable": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 613,
+        "ppid": 1,
+        "cpu_percent": 0.1,
+        "rss_kib": 58752,
+        "executable": "/Applications/Loon.app/Contents/MacOS/Loon"
+      },
+      {
+        "pid": 47614,
+        "ppid": 651,
+        "cpu_percent": 0.1,
+        "rss_kib": 1276,
+        "executable": "/bin/zsh"
+      },
+      {
+        "pid": 85,
+        "ppid": 1,
+        "cpu_percent": 0.0,
+        "rss_kib": 33740,
+        "executable": "/usr/libexec/logd"
+      }
+    ]
+  }
+]
