@@ -1,0 +1,42 @@
+{
+  "utc": "2026-11-28T18:30:44.167605+00:00",
+  "reason": "External system load spiked to load average 245.46, with simulator processes; stopped owned benchmark only. Completed runs retained for audit; affected runs will be measured again.",
+  "terminated": [
+    {
+      "pid": 29333,
+      "ppid": 651,
+      "command": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B benchmarks/native/sweep_throughput.py --output benchmarks/native/results/sweep_throughput"
+    },
+    {
+      "pid": 44304,
+      "ppid": 29333,
+      "command": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B /Users/hoto/GitHub/MachUpX/benchmarks/native/sweep_throughput.py --worker --kind fixed --case single_N800 --points 128 --variant reuse --backend rust --round 2 --chunksize 4 --output /Users/hoto/GitHub/MachUpX/benchmarks/native/results/sweep_throughput/round_2/fixed/single_N800/128/reuse"
+    }
+  ],
+  "retained_validated_runs": 60,
+  "excluded_completed_runs": 5,
+  "reason_for_group_remeasure": "Conservatively rerun the whole active group around the external load spike; original two completed candidates and the incomplete serial run are retained under excluded_runs. No timing-based sample selection.",
+  "excluded_directory": "excluded_runs/round_2_fixed_single_N800_128",
+  "recovery_driver": "benchmarks/native/sweep_throughput_resume.py",
+  "second_interruption": {
+    "utc": "2026-11-28T18:38:51.775317+00:00",
+    "reason": "External load repeatedly spiked above 170 during retry; stop timing and publish the complete first round plus the 12 already validated reverse-order runs, not a claimed complete second round.",
+    "terminated": [
+      {
+        "pid": 47615,
+        "ppid": 47614,
+        "command": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B benchmarks/native/sweep_throughput_resume.py --output benchmarks/native/results/sweep_throughput"
+      },
+      {
+        "pid": 50228,
+        "ppid": 47615,
+        "command": "/usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B /Users/hoto/GitHub/MachUpX/benchmarks/native/sweep_throughput.py --worker --kind fixed --case single_N800 --points 128 --variant fresh --backend rust --round 2 --chunksize 4 --output /Users/hoto/GitHub/MachUpX/benchmarks/native/results/sweep_throughput/round_2/fixed/single_N800/128/fresh"
+      }
+    ]
+  },
+  "final_valid_runs": 60,
+  "complete_first_round_runs": 48,
+  "valid_reverse_order_runs": 12,
+  "planned_valid_runs": 96,
+  "status": "Full first matrix and 12 reverse-order checks complete; full second round not completed due repeated external system load. All affected active-group attempts archived."
+}

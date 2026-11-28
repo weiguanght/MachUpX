@@ -7,5 +7,6 @@ os.environ['MKL_NUM_THREADS'] = '1'
 
 # Other initialization
 from machupX.scene import Scene
+from machupX.sweep import SweepRunner, SweepError, run_design_sweeps
 from machupX.exceptions import SolverNotConvergedError
 from airfoil_db import DatabaseBoundsError
