@@ -23,6 +23,8 @@ def test_defaults_and_configuration_snapshot():
     assert default.solver_info == {
         "induced_velocity": "packed", "early_stop": True, "pack_builds": 0,
         "packed_bytes": 0, "reference_fallbacks": 0,
+        "lazy_jacobian": True, "jacobian_preparations": 0,
+        "airfoil_batch": True, "airfoil_span_cache": True,
     }
     other = Scene({"solver": {"induced_velocity": "einsum", "early_stop": False}},
                   backend="python")

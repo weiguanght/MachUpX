@@ -22,6 +22,11 @@ and trailing-vortex matrix assembly. Without it, `auto` uses NumPy. Explicit
 `backend="rust"` requires the extension. Geometry, Newton iteration, and LAPACK
 solves remain in Python/NumPy. Airfoil interpolation caching is independent of Rust.
 
+The independent `lazy_jacobian`, `airfoil_batch`, and `airfoil_span_cache` options
+defer unnecessary Newton preparation, batch database finite-difference queries,
+and reuse fixed span interpolation weights. Set each option to `False` to compare
+it with the preceding implementation. See the [independent evaluation](benchmarks/native/QUERY_OPTIMIZATIONS.md).
+
 See [backend installation, configuration and independent tests](docs/source/rust_backend.rst).
 
 Check out our introduction video [here](https://youtu.be/KLZWTqD8GhM).

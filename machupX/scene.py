@@ -50,6 +50,20 @@ class Scene:
         meets convergence (default True). False retains the final legacy update.
         Overrides solver.early_stop. Independent of induced_velocity.
 
+    lazy_jacobian : bool, optional
+        Prepare the nonlinear Jacobian and its projected influence only when a
+        Newton update is needed (default True). Overrides solver.lazy_jacobian.
+        With early_stop=False the original eager preparation is retained.
+
+    airfoil_batch : bool, optional
+        Batch lift/finite-difference queries for supported cached databases
+        (default True). Other airfoil models retain the separate-query path.
+        Overrides solver.airfoil_batch. Independent of the numerical backend.
+
+    airfoil_span_cache : bool, optional
+        Reuse fixed control-point airfoil interpolation indices and weights
+        (default True). Overrides solver.airfoil_span_cache.
+
     Raises
     ------
     IOError
@@ -57,7 +71,8 @@ class Scene:
     """
 
     def __init__(self, scene_input={}, *, backend=None, airfoil_cache=None,
-                 induced_velocity=None, early_stop=None):
+                 induced_velocity=None, early_stop=None, lazy_jacobian=None,
+                 airfoil_batch=None, airfoil_span_cache=None):
 
         np.set_printoptions(threshold=1000000, linewidth=10000)
 
@@ -72,7 +87,9 @@ class Scene:
 
         # Import information from the input
         self._load_params(scene_input, backend=backend, airfoil_cache=airfoil_cache,
-                          induced_velocity=induced_velocity, early_stop=early_stop)
+                          induced_velocity=induced_velocity, early_stop=early_stop,
+                          lazy_jacobian=lazy_jacobian, airfoil_batch=airfoil_batch,
+                          airfoil_span_cache=airfoil_span_cache)
 
         # Set the error handling state
         self.set_err_state()
@@ -92,6 +109,10 @@ class Scene:
         return {
             "induced_velocity": self._induced_velocity.method,
             "early_stop": self._early_stop,
+            "lazy_jacobian": self._lazy_jacobian,
+            "jacobian_preparations": self._jacobian_preparations,
+            "airfoil_batch": self._airfoil_batch_enabled,
+            "airfoil_span_cache": self._airfoil_span_cache_enabled,
             "pack_builds": self._induced_velocity.builds,
             "packed_bytes": self._induced_velocity.packed_bytes,
             "reference_fallbacks": self._induced_velocity.fallbacks,
@@ -99,7 +120,8 @@ class Scene:
 
 
     def _load_params(self, scene_input, backend=None, airfoil_cache=None,
-                     induced_velocity=None, early_stop=None):
+                     induced_velocity=None, early_stop=None, lazy_jacobian=None,
+                     airfoil_batch=None, airfoil_span_cache=None):
         # Loads JSON object and stores input parameters and aircraft
 
         # File
@@ -128,6 +150,15 @@ class Scene:
         self._early_stop = solver_params.get("early_stop", True) if early_stop is None else early_stop
         if not isinstance(self._early_stop, bool):
             raise TypeError("early_stop must be a bool")
+        for name, override, attribute in (
+                ("lazy_jacobian", lazy_jacobian, "_lazy_jacobian"),
+                ("airfoil_batch", airfoil_batch, "_airfoil_batch_enabled"),
+                ("airfoil_span_cache", airfoil_span_cache, "_airfoil_span_cache_enabled")):
+            value = solver_params.get(name, True) if override is None else override
+            if not isinstance(value, bool):
+                raise TypeError("{} must be a bool".format(name))
+            setattr(self, attribute, value)
+        self._jacobian_preparations = 0
         self._solver_type = solver_params.get("type", "nonlinear")
         self._solver_convergence = solver_params.get("convergence", 1e-10)
         self._solver_relaxation = solver_params.get("relaxation", 1.0)
@@ -812,10 +843,15 @@ class Scene:
             for segment in airplane_object.segments:
                 seg_N = segment.N
                 seg_slice = slice(index+seg_ind, index+seg_ind+seg_N)
-                self._CLa[seg_slice] = segment.get_cp_CLa(self._alpha[seg_slice], self._Re[seg_slice], self._M[seg_slice])
-                self._CL[seg_slice] = segment.get_cp_CL(self._alpha[seg_slice], self._Re[seg_slice], self._M[seg_slice])
-                self._CLRe[seg_slice] = segment.get_cp_CLRe(self._alpha[seg_slice], self._Re[seg_slice], self._M[seg_slice])
-                self._CLM[seg_slice] = segment.get_cp_CLM(self._alpha[seg_slice], self._Re[seg_slice], self._M[seg_slice])
+                if self._airfoil_batch_enabled and segment._can_batch_lift():
+                    (self._CLa[seg_slice], self._CL[seg_slice],
+                     self._CLRe[seg_slice], self._CLM[seg_slice]) = segment.get_cp_lift_bundle(
+                        self._alpha[seg_slice], self._Re[seg_slice], self._M[seg_slice])
+                else:
+                    self._CLa[seg_slice] = segment.get_cp_CLa(self._alpha[seg_slice], self._Re[seg_slice], self._M[seg_slice])
+                    self._CL[seg_slice] = segment.get_cp_CL(self._alpha[seg_slice], self._Re[seg_slice], self._M[seg_slice])
+                    self._CLRe[seg_slice] = segment.get_cp_CLRe(self._alpha[seg_slice], self._Re[seg_slice], self._M[seg_slice])
+                    self._CLM[seg_slice] = segment.get_cp_CLM(self._alpha[seg_slice], self._Re[seg_slice], self._M[seg_slice])
                 seg_ind += seg_N
 
             index += N
@@ -879,6 +915,17 @@ class Scene:
         return time.time()-start_time
 
 
+    def _prepare_nonlinear_jacobian(self):
+        """Prepare once per nonlinear solve; preserve the existing P[j] broadcast."""
+        J = np.zeros((self._N, self._N))
+        if self._use_in_plane:
+            V_ji = np.matmul(self._P_in_plane, self._V_ji[:,:,:,np.newaxis]).reshape((self._N,self._N,3))
+        else:
+            V_ji = self._V_ji
+        self._jacobian_preparations += 1
+        return J, V_ji
+
+
     def _solve_nonlinear(self, **kwargs):
         # Nonlinear improvement to the vector of gammas already determined
         verbose = kwargs.get("verbose", False)
@@ -890,13 +937,10 @@ class Scene:
             print("".join(['-']*40))
         self._nonlinear_start_time = time.time()
 
-        J = np.zeros((self._N, self._N))
-
-        # Calculate the derivative of induced velocity wrt vortex strength
-        if self._use_in_plane:
-            V_ji = np.matmul(self._P_in_plane, self._V_ji[:,:,:,np.newaxis]).reshape((self._N,self._N,3))
+        if self._lazy_jacobian and self._early_stop:
+            J = V_ji = None
         else:
-            V_ji = self._V_ji
+            J, V_ji = self._prepare_nonlinear_jacobian()
 
         iteration = 0
         error = 100
@@ -914,6 +958,9 @@ class Scene:
                     print("{0:<20}{1:<20}".format(iteration, error))
                     print("Nonlinear solver successfully converged. Final error: {0}".format(error))
                 return time.time()-self._nonlinear_start_time
+
+            if J is None:
+                J, V_ji = self._prepare_nonlinear_jacobian()
 
             # Only matrix assembly is backend-specific; residuals/Newton/LAPACK stay here.
             self._backend.jacobian(JacobianInputs(

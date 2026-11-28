@@ -49,7 +49,20 @@ class WingSegment:
         If the input is improperly specified.
     """
 
-    def __init__(self, name, input_dict, side, unit_sys, airfoil_dict, origin=[0.0, 0.0, 0.0]):
+    def __init__(self, name, input_dict, side, unit_sys, airfoil_dict, origin=[0.0, 0.0, 0.0],
+                 *, airfoil_batch=True, airfoil_span_cache=True):
+
+        for option, value in (("airfoil_batch", airfoil_batch),
+                              ("airfoil_span_cache", airfoil_span_cache)):
+            if not isinstance(value, bool):
+                raise TypeError("{} must be a bool".format(option))
+        self._airfoil_batch_enabled = airfoil_batch
+        self._airfoil_span_cache_enabled = airfoil_span_cache
+        self._airfoil_span_cache = None
+        self._airfoil_span_cache_builds = 0
+        self._airfoil_span_cache_hits = 0
+        self._lift_bundle_calls = 0
+        self._lift_bundle_reference_calls = 0
 
         self.name = name
         self._input_dict = input_dict
@@ -560,6 +573,8 @@ class WingSegment:
         # Picks out the airfoils used in this wing segment and stores them. Also 
         # initializes airfoil coefficient getters
 
+        self.invalidate_airfoil_span_cache()
+
         # Get which airfoils are specified for this segment
         default_airfoil = list(airfoil_dict.keys())[0]
         airfoil = import_value("airfoil", self._input_dict, self._unit_sys, default_airfoil)
@@ -678,6 +693,7 @@ class WingSegment:
 
     def _setup_cp_data(self):
         # Creates and stores vectors of important data at each control point
+        self.invalidate_airfoil_span_cache()
         self.u_a_cp = self._get_axial_vec(self.cp_span_locs)
         self.u_n_cp = self._get_normal_vec(self.cp_span_locs)
         self.u_s_cp = self._get_span_vec(self.cp_span_locs)
@@ -861,7 +877,10 @@ class WingSegment:
                 attachment_point = self.get_tip_loc()
 
             # Initialize wing segment
-            self._attached_segments[new_segment_name] = WingSegment(new_segment_name, input_dict, side, unit_sys, airfoil_dict, attachment_point)
+            self._attached_segments[new_segment_name] = WingSegment(
+                new_segment_name, input_dict, side, unit_sys, airfoil_dict, attachment_point,
+                airfoil_batch=self._airfoil_batch_enabled,
+                airfoil_span_cache=self._airfoil_span_cache_enabled)
 
             # Set whether this segment's parent has a mirror
             self._attached_segments[new_segment_name].parent_has_mirror = self.has_mirror
@@ -1059,17 +1078,108 @@ class WingSegment:
         return (node_chords[1:]+node_chords[:-1])/2
 
 
+    @property
+    def coefficient_info(self):
+        """Per-segment choices/counters; no state-dependent coefficient cache."""
+        return {
+            "airfoil_batch": self._airfoil_batch_enabled,
+            "airfoil_span_cache": self._airfoil_span_cache_enabled,
+            "lift_bundle_calls": self._lift_bundle_calls,
+            "lift_bundle_reference_calls": self._lift_bundle_reference_calls,
+            "span_cache_builds": self._airfoil_span_cache_builds,
+            "span_cache_hits": self._airfoil_span_cache_hits,
+        }
+
+
+    def invalidate_airfoil_span_cache(self):
+        """Discard fixed interpolation weights after direct span-array edits."""
+        self._airfoil_span_cache = None
+
+
     def _airfoil_interpolator(self, interp_spans, sample_spans, vals):
         # Interpolates the airfoil coefficients at the given span locations.
         # Allows for the coefficients having been evaluated as a function of 
         # span as well.
         # Solution found on stackoverflow
-        i = np.arange(interp_spans.size)
-        j = np.searchsorted(sample_spans, interp_spans) - 1
-        j = np.where(j<0, 0, j) # Not allowed to go outside the array
-        d = (interp_spans-sample_spans[j])/(sample_spans[j+1]-sample_spans[j])
+        fixed = (self._airfoil_span_cache_enabled and interp_spans is self.cp_span_locs
+                 and sample_spans is self._airfoil_spans)
+        errors = np.geterr()
+        fixed = (fixed and errors["under"] == "ignore"
+                 and all(mode in ("ignore", "warn") for mode in errors.values()))
+        cache = self._airfoil_span_cache
+        shapes = (interp_spans.shape, sample_spans.shape) if fixed else None
+        if (fixed and cache is not None and cache[0] is interp_spans
+                and cache[1] is sample_spans and cache[2] == shapes):
+            i, j, d = cache[3:]
+            self._airfoil_span_cache_hits += 1
+        else:
+            i = np.arange(interp_spans.size)
+            j = np.searchsorted(sample_spans, interp_spans) - 1
+            j = np.where(j<0, 0, j) # Not allowed to go outside the array
+            d = (interp_spans-sample_spans[j])/(sample_spans[j+1]-sample_spans[j])
+            if (fixed and np.isfinite(interp_spans).all()
+                    and np.isfinite(sample_spans).all() and np.isfinite(d).all()):
+                # Keep the source objects alive so replacement cannot reuse an id.
+                self._airfoil_span_cache = (interp_spans, sample_spans, shapes, i, j, d)
+                self._airfoil_span_cache_builds += 1
         return_val = (1-d)*vals[i,j]+d*vals[i,j+1]
         return return_val
+
+
+    def _can_batch_lift(self):
+        """Check model/cache choices dynamically, including public type changes."""
+        return (self._airfoil_batch_enabled
+                and type(self) is WingSegment
+                and all(getattr(getattr(self, name), "__func__", None) is method
+                        for name, method in _SECTION_LIFT_METHODS)
+                and all(getattr(airfoil, "_type", None) == "database"
+                        and getattr(airfoil, "_database_cache_enabled", False)
+                        for airfoil in self._airfoils))
+
+
+    def get_cp_lift_bundle(self, alpha, Rey, Mach):
+        """Return CLa, CL, CLRe and CLM using one query batch per airfoil slice.
+
+        If any batch cannot be used, replay the *whole segment* in the original
+        coefficient-first order. Raising from an early airfoil's CL query could
+        otherwise hide a later airfoil's CLa bounds error.
+        """
+        self._lift_bundle_calls += 1
+
+        def reference():
+            self._lift_bundle_reference_calls += 1
+            return (self.get_cp_CLa(alpha, Rey, Mach), self.get_cp_CL(alpha, Rey, Mach),
+                    self.get_cp_CLRe(alpha, Rey, Mach), self.get_cp_CLM(alpha, Rey, Mach))
+
+        if not self._can_batch_lift():
+            return reference()
+        for airfoil in self._airfoils:
+            if not callable(getattr(airfoil, "_get_lift_bundle", None)):
+                return reference()
+
+        def query(airfoil, cur_slice):
+            return airfoil._get_lift_bundle(
+                alpha=alpha[cur_slice], Rey=Rey[cur_slice], Mach=Mach[cur_slice],
+                trailing_flap_deflection=self._delta_flap[cur_slice],
+                trailing_flap_fraction=self._cp_c_f[cur_slice])
+
+        if self._num_airfoils == 1:
+            bundle = query(self._airfoils[0], slice(None))
+            return reference() if bundle is None else bundle
+
+        coefs = np.zeros((4, self.N, self._num_airfoils))
+        for j, cur_slice in enumerate(self._airfoil_slices):
+            # Empty slices retain the original empty-query exception behavior.
+            if alpha[cur_slice].size == 0:
+                return reference()
+            for column in (j, j+1):
+                bundle = query(self._airfoils[column], cur_slice)
+                if bundle is None:
+                    return reference()
+                for coef, values in enumerate(bundle):
+                    coefs[coef, cur_slice, column] = values
+        return tuple(self._airfoil_interpolator(self.cp_span_locs, self._airfoil_spans, values)
+                     for values in coefs)
 
 
     def _get_control_point_coef(self, alpha, Rey, Mach, coef_func):
@@ -2098,3 +2208,7 @@ class WingSegment:
         # create airfoils DXF file
         file_path = os.path.join(folder_path, "{0}{1}_{2}_AF".format(file_tag, airplane_name, self.name) )
         dxf(file_path, X_AF, Y_AF, Z_AF, geometry="spline")
+
+
+_SECTION_LIFT_METHODS = tuple((name, getattr(WingSegment, name)) for name in (
+    "get_cp_CLa", "get_cp_CL", "get_cp_CLRe", "get_cp_CLM", "_get_control_point_coef"))

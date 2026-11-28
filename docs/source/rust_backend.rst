@@ -57,7 +57,8 @@ pytest 已移入 ``test`` extra。matplotlib 仍被 airfoil_db 依赖。
    import machupX as MX
 
    scene = MX.Scene("input.json", backend="auto", airfoil_cache=True,
-                    induced_velocity="packed", early_stop=True)
+                    induced_velocity="packed", early_stop=True,
+                    lazy_jacobian=True, airfoil_batch=True, airfoil_span_cache=True)
    forces = scene.solve_forces()
    print(scene.backend_info)
    print(scene.solver_info)
@@ -76,7 +77,8 @@ auto               有扩展时 Rust      有扩展时 Rust
 
 ``auto`` 未安装扩展时两个内核均为 NumPy。默认启用 ``airfoil_cache``。
 默认也启用连续布局和收敛提前退出。为了复现首次 Rust 重构前的数值路径，
-使用 ``backend="python", airfoil_cache=False, induced_velocity="einsum", early_stop=False``。
+使用 ``backend="python", airfoil_cache=False, induced_velocity="einsum", early_stop=False,
+lazy_jacobian=False, airfoil_batch=False, airfoil_span_cache=False``。
 
 CLI 使用同一份 JSON 配置，不需要环境变量或启动钩子：
 
@@ -88,7 +90,10 @@ CLI 使用同一份 JSON 配置，不需要环境变量或启动钩子：
        "backend": "rust_jacobian",
        "airfoil_cache": false,
        "induced_velocity": "packed",
-       "early_stop": true
+       "early_stop": true,
+       "lazy_jacobian": true,
+       "airfoil_batch": true,
+       "airfoil_span_cache": true
      }
    }
 
@@ -127,6 +132,34 @@ CLI 使用同一份 JSON 配置，不需要环境变量或启动钩子：
 数值保护触发的参考路径调用次数。``backend_info`` 的既有字段和含义不变。
 若直接原位修改私有 ``scene._V_ji``，应调用 ``scene._induced_velocity.invalidate()``；
 公开状态、控制及几何更新流程不需要手工失效。
+
+延迟准备与系数查询
+------------------
+
+``lazy_jacobian``、``airfoil_batch``、``airfoil_span_cache`` 是三个独立布尔开关，
+构造参数优先于同名 ``solver`` JSON 配置。关闭三项即可与第二轮正式版本独立对照。
+
+* ``lazy_jacobian=True`` 在确认需要 Newton 更新后才分配 Jacobian 并投影影响矩阵。
+  每次非线性求解至多准备一次，不跨求解缓存投影。已收敛的 ``initial_guess="previous"``
+  可以避免这笔开销；改变状态后的热启动仍可能需要准备。``early_stop=False`` 保留原先
+  残差检查之前的准备顺序和最后一次更新。线性与 SciPy 求解器不使用此开关。
+* ``airfoil_batch=True`` 把一个翼型切片的 CL、CLa、CLRe、CLM 查询点合并交给 SciPy。
+  只加速启用了插值缓存的数据库翼型。CLa/CLRe 保持原中央差分，CLM 保持前向差分；
+  扰动在归一化之前计算，默认值和 float32 扰动运算保持上游行为。不缓存系数查询结果。
+  线性、functional、poly_fit、自定义 getter、严格浮点配置、不支持的形状、非有限值和
+  越界批次使用原始查询路径。失败时整个翼段按原系数优先顺序重算，保持首个异常的
+  翼型、查询参数和局部索引，不能用批次中的展平索引替换异常索引。
+* ``airfoil_span_cache=True`` 只缓存固定控制点与翼型展向位置的索引、权重。
+  不缓存系数；每次仍按原公式插值。任意其他查询位置保持即时计算。严格浮点配置与
+  非有限元数据不复用权重，重复非法调用仍产生原浮点告警。
+* ``solver_info`` 增加三个请求开关和累计 ``jacobian_preparations``。
+  ``segment.coefficient_info`` 返回两个翼型开关、批量调用/参考回退次数、权重构建/命中次数。
+  这些字典均是快照；计数可以帮助区分请求配置和实际使用的路径。
+
+控制点几何重新初始化和翼型分布重新初始化会释放展向权重；替换位置数组也触发重建。
+直接原位修改 ``segment.cp_span_locs`` 或私有 ``segment._airfoil_spans`` 后，应调用
+``segment.invalidate_airfoil_span_cache()``。直接改变翼型分布时还需按原流程重建
+翼型切片。公开控制/状态更新不会使固定展向权重失效。
 
 数值和数组约定
 --------------
@@ -213,3 +246,16 @@ Rust 内核保留旧运算次序；连续布局收缩的舍入行为见上节。
 Newton 更新次数、原始首轮基线对照及 ``atol=1e-10, rtol=0`` 的涡量/力/力矩误差。
 其中提前退出会减少一次 Newton 更新，不再要求它与基线更新次数相同。
 纯 Python 环境可以用 ``--backends python`` 单独运行，不要求 Rust 工具链。
+
+前两轮基准显式关闭本轮三个开关，保留历史数据含义。本轮逐项与组合比较使用：
+
+.. code-block:: sh
+
+   .venv-bench/bin/python -B benchmarks/native/query_optimizations.py \
+     --rounds 2 --repeat 9 --warmup 3
+
+独立对比 baseline、lazy_only、batch_only、span_only、airfoil_both、all；
+分别记录 linear 初值、不变状态的 previous 初值、交替改变完整状态后的 previous 初值。
+每个配置启动独立进程，两轮顺序反转，单线程且不并行计时。
+记录 wall/process CPU 原始样本、Jacobian 准备/更新次数和系数路径计数。
+``previous`` 零迭代的收益不能作为任意状态热启动的收益，也不能把各项百分比相加。
