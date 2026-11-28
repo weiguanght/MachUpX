@@ -340,7 +340,10 @@ class Airplane:
             "ID" : 0,
             "is_main" : False
         }
-        self._origin_segment = WingSegment("origin", origin_dict, "both", self._unit_sys, self._airfoil_database)
+        self._origin_segment = WingSegment(
+            "origin", origin_dict, "both", self._unit_sys, self._airfoil_database,
+            airfoil_batch=self._scene._airfoil_batch_enabled,
+            airfoil_span_cache=self._scene._airfoil_span_cache_enabled)
 
     
     def add_wing_segment(self, wing_segment_name, input_dict, recalculate_geometry=True):

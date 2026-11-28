@@ -1,0 +1,88 @@
+{
+  "base_commit": "ea21cb9adca0b94e46de51cc2d55ed81bc24f8dc",
+  "full_pytest": {
+    "command": ".venv-bench/bin/python -m pytest -q test --basetemp=.venv-bench/cache/pytest/query-full --maxfail=5",
+    "returncode": 0,
+    "passed": 591,
+    "seconds": 197.45
+  },
+  "original_regressions": {
+    "configurations": 16,
+    "passed_each": 63,
+    "total": 1008,
+    "all_returncodes_zero": true,
+    "details": "regressions/summary.json"
+  },
+  "rust_core_release": {
+    "passed": 7,
+    "returncode": 0,
+    "command": "cargo test --release --locked --manifest-path rust/Cargo.toml -p machupx-core"
+  },
+  "clippy": {
+    "returncode": 0,
+    "command": "cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings"
+  },
+  "packaging": {
+    "wheel": "machupx-2.7.2-py3-none-any.whl",
+    "requirements": [
+      "Requires-Dist: numpy>=1.18",
+      "Requires-Dist: scipy>=1.4",
+      "Requires-Dist: matplotlib",
+      "Requires-Dist: numpy-stl",
+      "Requires-Dist: airfoil_db>=1.4.3",
+      "Requires-Dist: pytest; extra == \"test\""
+    ],
+    "production_sources_match": true,
+    "isolated_import": "/Users/hoto/GitHub/MachUpX/.venv-bench/cache/query-packaging/unpacked/machupX/__init__.py",
+    "python_rust_wheel_smoke_cases": [
+      "single_N100",
+      "database_wing_N200"
+    ]
+  },
+  "source_sha256": {
+    "machupX/scene.py": "1bbb37a88367e091dbb00f1a0a45010825ba6d6c2849afe19fc449430ecb7efc",
+    "machupX/airplane.py": "e78ecbde0acf224424fd36feff90f67d1409a0060f9d4890f2c2b10eae2d749d",
+    "machupX/wing_segment.py": "3a934eaf2bd2e24ff8bdd12a76840046ae72f32b4614d68ef78eea0db3b98a48",
+    "machupX/_airfoil.py": "ee621b0c63593a9176a36d97b034f0dd0b0a837eb1c0e48ef9f65847cd1b9cf4"
+  },
+  "benchmarks": {
+    "workers": 120,
+    "phase_comparisons": 360,
+    "archived_baseline_checks": 24,
+    "max_abs_differences": {
+      "gamma_max_abs_diff": 0.0,
+      "forces_moments_max_abs_diff": 0.0,
+      "cross_backend_gamma_max_abs_diff": 8.881784197001252e-15,
+      "cross_backend_fm_max_abs_diff": 3.552713678800501e-15
+    },
+    "suites": {
+      "main": {
+        "workers": 84,
+        "phase_comparisons": 252,
+        "archived_baseline_checks": 14,
+        "repeat": 7,
+        "warmup": 2,
+        "rounds": 1
+      },
+      "refined": {
+        "workers": 24,
+        "phase_comparisons": 72,
+        "archived_baseline_checks": 4,
+        "repeat": 11,
+        "warmup": 3,
+        "rounds": 2
+      },
+      "paired": {
+        "workers": 12,
+        "phase_comparisons": 36,
+        "archived_baseline_checks": 6,
+        "repeat": 11,
+        "warmup": 3,
+        "rounds": 3
+      }
+    },
+    "all_source_hashes_match": true,
+    "derived_analysis": "analysis.json",
+    "load_observation": "load_observation.json"
+  }
+}

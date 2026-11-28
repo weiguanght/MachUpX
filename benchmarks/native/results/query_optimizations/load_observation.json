@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-11-28T17:05:27.238648+00:00",
+  "reason": "During refined timing, Spotlight indexing caused substantial system load; retain all samples and treat end-to-end percentages as machine-specific observations.",
+  "uptime": "1:05  up 31 mins, 1 user, load averages: 27.77 19.07 9.80",
+  "top_cpu_processes": [
+    "  PID  %CPU %MEM COMM",
+    "10914  98.3  3.1 /usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+    "10930  21.6  0.1 /usr/local/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+    "  114  16.5  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds",
+    "  649  12.5  0.8 /Applications/RustDesk.app/Contents/MacOS/RustDesk",
+    "  154  11.4  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+    "  735   7.6  0.5 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)",
+    "  755   5.8  3.3 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.89/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)",
+    "  544   5.2  0.1 /usr/libexec/replayd",
+    "  651   2.5  1.0 /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex",
+    " 1054   2.1  1.0 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService",
+    "  413   2.0  0.2 /System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent"
+  ]
+}

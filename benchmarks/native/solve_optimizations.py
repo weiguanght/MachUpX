@@ -47,7 +47,8 @@ def worker(args):
     method, early = VARIANTS[args.variant]
     start = time.perf_counter()
     scene = Scene(inputs(args.case), backend=args.backend, airfoil_cache=True,
-                  induced_velocity=method, early_stop=early)
+                  induced_velocity=method, early_stop=early, lazy_jacobian=False,
+                  airfoil_batch=False, airfoil_span_cache=False)
     construction_ms = (time.perf_counter()-start)*1000
     updates, packs = [], []
     first_gamma = first_fm = result = None

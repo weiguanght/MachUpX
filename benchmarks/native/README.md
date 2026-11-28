@@ -9,6 +9,11 @@
 第二轮的正式基准使用 [solve_optimizations.py](solve_optimizations.py)，分别对比基线、仅布局、仅提前退出和组合。
 [第二轮完整验收与性能结果](SOLVE_OPTIMIZATIONS.md)：全套 387 项通过，80 路独立进程对比；Rust 单机 N200/400/800 的组合耗时降低约 15–16%。
 
+第三轮增加独立的 `lazy_jacobian`、`airfoil_batch`、`airfoil_span_cache`。
+前两轮基准显式关闭这三项，历史计时不变。本轮分别测试延迟准备、查询批量、静态权重及组合，
+区分普通求解、已收敛的不变状态和改变状态的热启动。
+[本轮实现、验收和性能结果](QUERY_OPTIMIZATIONS.md)。
+
 ## 1. 已实施的接口
 
 | 文件 | 职责 |
@@ -29,14 +34,16 @@
 import machupX as MX
 
 scene = MX.Scene(scene_input, backend="auto", airfoil_cache=True,
-                 induced_velocity="packed", early_stop=True)
+                 induced_velocity="packed", early_stop=True,
+                 lazy_jacobian=True, airfoil_batch=True, airfoil_span_cache=True)
 forces = scene.solve_forces()
 print(scene.backend_info)
 print(scene.solver_info)
 
 # 独立对照原数值路径
 reference = MX.Scene(scene_input, backend="python", airfoil_cache=False,
-                     induced_velocity="einsum", early_stop=False)
+                     induced_velocity="einsum", early_stop=False,
+                     lazy_jacobian=False, airfoil_batch=False, airfoil_span_cache=False)
 ```
 
 可选模式为 `python`、`rust_jacobian`、`rust_trailing`、`rust`、`auto`。
@@ -179,6 +186,9 @@ cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnin
 
 # 第二轮：分别验证两项求解优化，再验证组合，不混入 BLAS 多线程收益
 .venv-bench/bin/python -B benchmarks/native/solve_optimizations.py --repeat 7 --warmup 2
+
+# 第三轮：六种配置独立进程比较，三个初值/状态场景分别报告
+.venv-bench/bin/python -B benchmarks/native/query_optimizations.py --rounds 2 --repeat 9 --warmup 3
 ```
 
 [基准程序](benchmark.py)

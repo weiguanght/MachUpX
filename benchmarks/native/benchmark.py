@@ -115,7 +115,8 @@ def worker(args):
     start = time.perf_counter()
     # Keep this suite focused on Rust/cache effects, independent of later solver changes.
     scene = Scene(inputs(args.case), backend=args.backend, airfoil_cache=cache,
-                  induced_velocity="einsum", early_stop=False)
+                  induced_velocity="einsum", early_stop=False, lazy_jacobian=False,
+                  airfoil_batch=False, airfoil_span_cache=False)
     construction_ms = (time.perf_counter()-start)*1000
     iterations = []
     result = None
@@ -157,7 +158,7 @@ def worker(args):
 
 def source_metadata():
     paths = ["machupX/scene.py", "machupX/airplane.py", "machupX/_numerics.py",
-             "machupX/_induced_velocity.py",
+             "machupX/_induced_velocity.py", "machupX/wing_segment.py",
              "machupX/_backends.py", "machupX/_airfoil.py", "setup.py", "rust/Cargo.toml",
              "rust/Cargo.lock", "rust/machupx-core/src/lib.rs", "rust/machupx-python/src/lib.rs",
              "rust/machupx-core/Cargo.toml",
@@ -186,6 +187,7 @@ def source_metadata():
             "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")},
         "dtype": "float64", "rust_profile": "release", "initial_guess": "linear",
         "induced_velocity": "einsum", "early_stop": False,
+        "lazy_jacobian": False, "airfoil_batch": False, "airfoil_span_cache": False,
         "solver_convergence": 1e-10, "timing_scope": "repeated solve_forces; excludes scene construction/import/build",
     }
 
