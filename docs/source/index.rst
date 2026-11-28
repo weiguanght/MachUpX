@@ -7,6 +7,7 @@ MachUpX
 
    introduction
    installation
+   rust_backend
    user_interface
    creating_input_files
    units

@@ -1,0 +1,221 @@
+{
+  "case": "single_N800",
+  "backend": "rust_both",
+  "airfoil_backend": "original",
+  "N_total": 800,
+  "profile_elapsed_ms": 312.71899900457356,
+  "phases": {
+    "rust_jacobian_ms": 43.872068999999996,
+    "rust_trailing_ms": 14.715286,
+    "linear_lu_ms": 12.932225,
+    "nonlinear_lu_ms": 133.634805,
+    "residual_ms": 53.439683,
+    "flow_other_ms": 1.7135669999999994,
+    "linear_assembly_and_other_ms": 6.950606000000006,
+    "nonlinear_other_including_unported_assembly_ms": 36.80154700000007,
+    "integration_ms": 5.986678
+  },
+  "airfoil_queries_cumulative_ms": 2.8203780000000003,
+  "top_functions": [
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment/profile_optimized.py",
+      "line": 21,
+      "function": "<lambda>",
+      "calls": 1,
+      "self_ms": 0.008390000000000002,
+      "cumulative_ms": 312.639879
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 1411,
+      "function": "solve_forces",
+      "calls": 1,
+      "self_ms": 2.583724,
+      "cumulative_ms": 312.63148900000004
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment/runtime_patch.py",
+      "line": 832,
+      "function": "_solve_nonlinear",
+      "calls": 1,
+      "self_ms": 36.200265,
+      "cumulative_ms": 267.74810400000007
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/linalg/_linalg.py",
+      "line": 374,
+      "function": "solve",
+      "calls": 12,
+      "self_ms": 146.121694,
+      "cumulative_ms": 146.56703000000002
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/_core/einsumfunc.py",
+      "line": 1242,
+      "function": "einsum",
+      "calls": 58,
+      "self_ms": 0.072921,
+      "cumulative_ms": 54.61763800000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy._core._multiarray_umath.c_einsum>",
+      "calls": 58,
+      "self_ms": 54.544717000000006,
+      "cumulative_ms": 54.544717000000006
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 705,
+      "function": "_lifting_line_residual",
+      "calls": 12,
+      "self_ms": 0.304939,
+      "cumulative_ms": 53.439683
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 726,
+      "function": "_calc_v_i",
+      "calls": 13,
+      "self_ms": 0.32603,
+      "cumulative_ms": 49.359943
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment/runtime_patch.py",
+      "line": 18,
+      "function": "rust_jacobian",
+      "calls": 11,
+      "self_ms": 0.069722,
+      "cumulative_ms": 43.872068999999996
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment/kernels.py",
+      "line": 84,
+      "function": "jacobian",
+      "calls": 11,
+      "self_ms": 41.843255000000006,
+      "cumulative_ms": 43.797823
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 800,
+      "function": "_solve_linear",
+      "calls": 1,
+      "self_ms": 1.133413,
+      "cumulative_ms": 36.31168400000001
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment/runtime_patch.py",
+      "line": 557,
+      "function": "_calc_invariant_flow_properties",
+      "calls": 1,
+      "self_ms": 0.46098900000000004,
+      "cumulative_ms": 16.428853
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment/runtime_patch.py",
+      "line": 24,
+      "function": "rust_trailing",
+      "calls": 1,
+      "self_ms": 1.1576520000000001,
+      "cumulative_ms": 14.715286
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment/kernels.py",
+      "line": 115,
+      "function": "trailing",
+      "calls": 1,
+      "self_ms": 13.480883,
+      "cumulative_ms": 13.557216
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 927,
+      "function": "_integrate_forces_and_moments",
+      "calls": 1,
+      "self_ms": 0.5769880000000001,
+      "cumulative_ms": 5.986678
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 732,
+      "function": "_get_section_lift",
+      "calls": 12,
+      "self_ms": 1.8880390000000002,
+      "cumulative_ms": 4.868508
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 1075,
+      "function": "_get_control_point_coef",
+      "calls": 265,
+      "self_ms": 0.36498300000000006,
+      "cumulative_ms": 2.8203780000000003
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/_core/numeric.py",
+      "line": 1563,
+      "function": "cross",
+      "calls": 21,
+      "self_ms": 0.774213,
+      "cumulative_ms": 2.327113
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 1220,
+      "function": "get_cp_CL",
+      "calls": 65,
+      "self_ms": 0.034833,
+      "cumulative_ms": 2.1425700000000005
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/airfoil_db/airfoil.py",
+      "line": 815,
+      "function": "get_CL",
+      "calls": 70,
+      "self_ms": 1.476447,
+      "cumulative_ms": 2.1387810000000003
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment/kernels.py",
+      "line": 80,
+      "function": "_ptr",
+      "calls": 250,
+      "self_ms": 0.600688,
+      "cumulative_ms": 1.3603340000000002
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/_core/numeric.py",
+      "line": 1489,
+      "function": "moveaxis",
+      "calls": 63,
+      "self_ms": 0.370479,
+      "cumulative_ms": 1.3084660000000001
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/linalg/_linalg.py",
+      "line": 2615,
+      "function": "norm",
+      "calls": 34,
+      "self_ms": 0.40315900000000005,
+      "cumulative_ms": 0.9973830000000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy.zeros>",
+      "calls": 65,
+      "self_ms": 0.9643640000000001,
+      "cumulative_ms": 0.9643640000000001
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/_core/numeric.py",
+      "line": 1427,
+      "function": "normalize_axis_tuple",
+      "calls": 126,
+      "self_ms": 0.523335,
+      "cumulative_ms": 0.771092
+    }
+  ]
+}

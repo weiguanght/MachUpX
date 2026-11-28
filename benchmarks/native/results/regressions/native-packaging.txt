@@ -1,0 +1,18 @@
+🐍 Found CPython 3.14 at /Users/hoto/GitHub/MachUpX/.venv-bench/bin/python
+🔗 Found pyo3 bindings with abi3-py3.9 support
+📡 Using build options features from pyproject.toml
+💻 Using `MACOSX_DEPLOYMENT_TARGET=10.12` for x86_64-apple-darwin by default
+   Compiling machupx-native v0.1.0 (/Users/hoto/GitHub/MachUpX/rust/machupx-python)
+    Finished `release` profile [optimized] target(s) in 5.48s
+📦 Built wheel for abi3 Python ≥ 3.9 to dist/native/machupx_native-0.1.0-cp39-abi3-macosx_10_12_x86_64.whl
+🔗 Found pyo3 bindings with abi3-py3.9 support
+📡 Using build options features from pyproject.toml
+From `cargo package --list --allow-dirty --manifest-path /Users/hoto/GitHub/MachUpX/rust/machupx-core/Cargo.toml`:
+warning: manifest has no documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+From `cargo package --list --allow-dirty --manifest-path /Users/hoto/GitHub/MachUpX/rust/machupx-python/Cargo.toml`:
+warning: manifest has no documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+📦 Built source distribution to /Users/hoto/GitHub/MachUpX/dist/native/machupx_native-0.1.0.tar.gz

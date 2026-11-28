@@ -3,15 +3,20 @@
 import subprocess as sp
 import os
 import json
+import sys
 
 input_file = "test/input_for_testing.json"
 
-def test_main():
+def test_main(numerical_configuration=None):
     # Tests the files are created properly
 
     # Alter input
     with open(input_file, 'r') as input_handle:
         input_dict = json.load(input_handle)
+
+    # Propagate the regression matrix configuration to the actual CLI subprocess.
+    if numerical_configuration:
+        input_dict.setdefault("solver", {}).update(numerical_configuration)
 
     input_dict["run"] = {
         "solve_forces" : {},
@@ -30,7 +35,7 @@ def test_main():
         json.dump(input_dict, new_input_handle, indent=4)
 
     # Run MachUp
-    sp.run(["python", "-m", "machupX", altered_input_name])
+    sp.run([sys.executable, "-m", "machupX", altered_input_name], check=True)
 
     # Check the proper files have been created
     assert os.path.exists(altered_input_name.replace(".json", "_solve_forces.json"))

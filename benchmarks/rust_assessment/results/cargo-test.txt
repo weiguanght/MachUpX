@@ -1,0 +1,23 @@
+   Compiling machupx-assessment v0.1.0 (/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment)
+    Finished `release` profile [optimized] target(s) in 6.18s
+     Running unittests src/lib.rs (benchmarks/rust_assessment/target/release/deps/machupx_assessment-e18817ac621cb2b9)
+
+running 7 tests
+test tests::jacobian_preserves_chord_column_broadcast ... ok
+test tests::trailing_cutoff_and_warning_are_distinct ... ok
+test tests::jacobian_zero_influence_is_diagonal ... ok
+test tests::trailing_known_cross_products ... ok
+test tests::jacobian_rejects_wrong_output_shape ... ok
+test tests::trailing_rejects_wrong_shape ... ok
+test tests::trailing_sanitizes_infinity_like_numpy ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests machupx_assessment
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling machupx-assessment v0.1.0 (/Users/hoto/GitHub/MachUpX/benchmarks/rust_assessment)
+    Finished `release` profile [optimized] target(s) in 0.35s

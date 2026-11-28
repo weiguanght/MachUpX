@@ -8,7 +8,7 @@ import numpy as np
 import math as m
 import scipy.integrate as integ
 
-from airfoil_db import Airfoil
+from machupX._airfoil import CachedAirfoil
 from stl import mesh
 from mpl_toolkits.mplot3d import Axes3D
 from machupX.helpers import import_value,  euler_to_quat, check_filepath, quat_trans, quat_inv_trans, quat_conj
@@ -919,7 +919,8 @@ class Airplane:
             raise IOError("'airfoils' must be a string or dict.")
 
         for key in airfoil_dict:
-            self._airfoil_database[key] = Airfoil(key, airfoil_dict[key])
+            self._airfoil_database[key] = CachedAirfoil(
+                key, airfoil_dict[key], cache_enabled=self._scene._airfoil_cache_enabled)
 
 
     def set_control_state(self, control_state={}):

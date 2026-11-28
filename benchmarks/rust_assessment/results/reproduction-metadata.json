@@ -1,0 +1,40 @@
+{
+  "source_commit": "9935476395b205e74612b6dc53d931eb1cad8d5e",
+  "python": "3.14.2",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.2",
+    "numpy-stl": "4.1.4",
+    "airfoil_db": "1.4.3"
+  },
+  "blas": {
+    "name": "scipy-openblas",
+    "version": "0.3.34.237.2"
+  },
+  "source_and_input_sha256": {
+    "setup.py": "7dcca4d9284ba1bf66397d259ff6ed9356363a2c06e2bff18391141714d6059f",
+    "machupX/__init__.py": "364b65d9c23c29da63bf62990555fe5ed37e8389a661faa7616835a04a69e95e",
+    "machupX/scene.py": "1d5b5094515e6d266054d299022c06fe20f4908d66888e18ab60e838940c4b77",
+    "machupX/airplane.py": "62b9f80122cc318bd04a743e75069f78190b23fb1dd0c5ba34cdc54e8bb8b50c",
+    "machupX/wing_segment.py": "2a74dc97d7011b76df50ea28d0791d6449306d70fbf03d3c47aebedc153e442b",
+    "machupX/helpers.py": "f3652fef4b00e6fa1f65c7c4da9d744e9c07611012db03c3595125aad8adc85d",
+    "test/input_for_testing.json": "2a3573e2924e98f375b7bb4238783546db1fac17f95f813bb6edda8af74cfa93",
+    "test/airplane_for_testing.json": "e035d085f2c0710205ac060b17834d6bd11d5d50669febbe7c94ca6f945e9b4d",
+    "test/airfoils_for_testing.json": "c8e666b640cab80ff9839a5fd62052cfb36d64d3c205b49b0983861e87192f3f",
+    "test/NACA 2414.txt": "d521646926cd9b36ff58382013815bcb8f84bb652c0b8bd7e6cde2ab19258858",
+    "test/NACA 0012.txt": "9945c1852e1c1ae735bac473d7043f56bacba0908cce71b5800ddb85c92ad361",
+    "examples/FlyingWing/flying_wing.json": "8c189f9b2fdec3a64d4ce7947b0f657421186570b8952c1d80e0def8ea3b37ba",
+    "benchmarks/rust_assessment/Cargo.toml": "119a8842d43c10b8e67bb7fc4094577c3c66c6fe1131b921b1744d766564efd6",
+    "benchmarks/rust_assessment/src/lib.rs": "5044f6af2fb6a6bf82b927638c903c29be1e20d3472730bc6437f1d32df21439",
+    "benchmarks/rust_assessment/baseline.py": "ab72c4854b8609cf07310a2d51d995f32d7a1b6aa50dfa6f66ff4ccae20d5e74",
+    "benchmarks/rust_assessment/kernels.py": "fec056ca3716766997a4c076d1c92116835797debf8b24710a40665a1e19ea20",
+    "benchmarks/rust_assessment/runtime_patch.py": "f7b69017337859a484261cbd7e8c963e4ba42ea64de90a8cdcf4e5ae5226db65",
+    "benchmarks/rust_assessment/compare.py": "e0ba1912383fc9ce64b9759b91f8af86c94c48c34a35d1ca26431ae2083706cd",
+    "benchmarks/rust_assessment/kernel_checks.py": "2bb90931f1785f0e4f7fcbe5c874e245ce0cb21e306b305012986778cdf1d6a3"
+  },
+  "comparisons": 30,
+  "threads_requested": 1
+}

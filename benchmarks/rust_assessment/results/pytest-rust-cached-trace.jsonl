@@ -1,0 +1,2 @@
+{"pid": 28144, "backend": "rust_both", "kernel_calls": {"jacobian": 950, "trailing": 58}}
+{"pid": 28124, "backend": "rust_both", "kernel_calls": {"jacobian": 1973, "trailing": 139}}

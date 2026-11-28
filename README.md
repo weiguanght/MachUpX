@@ -14,6 +14,16 @@ J. T. Reid and D. F. Hunsaker, "A General Approach to Lifting-Line Theory, Appli
 ## Documentation
 Documentation can be found at [ReadTheDocs](https://machupx.readthedocs.io). Please refer to the documentation for instructions on installation, etc. Specific help with package functions can also be found in the docstrings. Please read the documentation thoroughly before contacting the development team.
 
+### Optional Rust backend
+
+`Scene(input, backend="auto", airfoil_cache=True)` retains the Python API. With
+the separately installed `machupx-native` extension, `auto` uses Rust for Jacobian
+and trailing-vortex matrix assembly. Without it, `auto` uses NumPy. Explicit
+`backend="rust"` requires the extension. Geometry, Newton iteration, and LAPACK
+solves remain in Python/NumPy. Airfoil interpolation caching is independent of Rust.
+
+See [backend installation, configuration and independent tests](docs/source/rust_backend.rst).
+
 Check out our introduction video [here](https://youtu.be/KLZWTqD8GhM).
 
 ## Support

@@ -1,0 +1,52 @@
+[
+  {
+    "input": "/Users/hoto/GitHub/MachUpX/test/NACA 2414.txt",
+    "data_points": 534,
+    "dimensions": 2,
+    "query_points": 200,
+    "max_abs_error_CL_CD_Cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "out_of_bounds": [
+      [
+        "DatabaseBoundsError",
+        [
+          0
+        ]
+      ],
+      [
+        "DatabaseBoundsError",
+        [
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "input": "/Users/hoto/GitHub/MachUpX/test/NACA 0012.txt",
+    "data_points": 497,
+    "dimensions": 2,
+    "query_points": 200,
+    "max_abs_error_CL_CD_Cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "out_of_bounds": [
+      [
+        "DatabaseBoundsError",
+        [
+          0
+        ]
+      ],
+      [
+        "DatabaseBoundsError",
+        [
+          0
+        ]
+      ]
+    ]
+  }
+]

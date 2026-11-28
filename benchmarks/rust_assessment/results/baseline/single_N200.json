@@ -1,0 +1,493 @@
+{
+  "case": "single_N200",
+  "N_total": 200,
+  "aircraft": 1,
+  "python": "3.14.2",
+  "platform": "macOS-13.7.8-x86_64-i386-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "airfoil_db": "1.4.3",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.2",
+    "numpy-stl": "4.1.4"
+  },
+  "threads_requested": 1,
+  "initial_guess": "linear",
+  "solver_convergence": 1e-10,
+  "construction": {
+    "median_ms": 264.5692600053735,
+    "min_ms": 258.899083986762,
+    "max_ms": 300.70565600181,
+    "samples_ms": [
+      264.5692600053735,
+      258.899083986762,
+      300.70565600181
+    ]
+  },
+  "solve": {
+    "median_ms": 46.36836500139907,
+    "min_ms": 42.97004599357024,
+    "max_ms": 47.146404001978226,
+    "samples_ms": [
+      46.617425003205426,
+      46.37126599845942,
+      46.36836500139907,
+      45.86459200072568,
+      47.146404001978226,
+      44.31334399851039,
+      42.97004599357024
+    ]
+  },
+  "solve_profile_elapsed_ms": 57.42755600658711,
+  "profile_phases": {
+    "flow_influence_and_initial_airfoils_ms": 5.798357,
+    "linear_assembly_and_overhead_ms": 0.4672620000000003,
+    "linear_lu_ms": 0.507819,
+    "nonlinear_residual_ms": 10.064493,
+    "nonlinear_jacobian_and_overhead_ms": 32.926286000000005,
+    "nonlinear_lu_ms": 4.594415,
+    "force_integration_ms": 2.6708870000000005
+  },
+  "airfoil_coefficient_queries_profile_ms": 3.2210430000000003,
+  "residual_calls_in_profile": 12,
+  "array_storage_scene_and_airplanes_mib": 21.014549255371094,
+  "process_peak_rss_mib": 232.38671875,
+  "init_profile_elapsed_ms": 458.4395410056459,
+  "init_profile_top": [
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/assessment_bench.py",
+      "line": 139,
+      "function": "<lambda>",
+      "calls": 1,
+      "self_ms": 0.003888,
+      "cumulative_ms": 458.373248
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 37,
+      "function": "__init__",
+      "calls": 1,
+      "self_ms": 0.012549000000000001,
+      "cumulative_ms": 458.36936000000003
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 57,
+      "function": "_load_params",
+      "calls": 1,
+      "self_ms": 0.033179,
+      "cumulative_ms": 458.296104
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 268,
+      "function": "add_aircraft",
+      "calls": 1,
+      "self_ms": 0.036520000000000004,
+      "cumulative_ms": 457.858786
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/airplane.py",
+      "line": 58,
+      "function": "__init__",
+      "calls": 1,
+      "self_ms": 0.033323,
+      "cumulative_ms": 429.01967300000007
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/airplane.py",
+      "line": 405,
+      "function": "_load_wing_segments",
+      "calls": 1,
+      "self_ms": 0.041563,
+      "cumulative_ms": 413.20307
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/airplane.py",
+      "line": 346,
+      "function": "add_wing_segment",
+      "calls": 3,
+      "self_ms": 0.024183000000000003,
+      "cumulative_ms": 299.48507
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 804,
+      "function": "attach_wing_segment",
+      "calls": 5,
+      "self_ms": 0.009069,
+      "cumulative_ms": 299.457945
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 838,
+      "function": "_attach_wing_segment",
+      "calls": 10,
+      "self_ms": 0.071702,
+      "cumulative_ms": 299.44887600000004
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 52,
+      "function": "__init__",
+      "calls": 6,
+      "self_ms": 0.12692900000000001,
+      "cumulative_ms": 299.37112800000006
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 932,
+      "function": "_get_quarter_chord_loc",
+      "calls": 25,
+      "self_ms": 5.644393,
+      "cumulative_ms": 296.07444599999997
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 1040,
+      "function": "_get_ll_loc",
+      "calls": 15,
+      "self_ms": 0.525344,
+      "cumulative_ms": 291.53384500000004
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/scipy/integrate/_quadpack_py.py",
+      "line": 22,
+      "function": "quad",
+      "calls": 1860,
+      "self_ms": 4.052603,
+      "cumulative_ms": 290.22263100000004
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/scipy/integrate/_quadpack_py.py",
+      "line": 608,
+      "function": "_quad",
+      "calls": 1830,
+      "self_ms": 1.486067,
+      "cumulative_ms": 284.732292
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method scipy.integrate._quadpack._qagse>",
+      "calls": 1830,
+      "self_ms": 22.715041000000003,
+      "cumulative_ms": 283.24622500000004
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 453,
+      "function": "getter",
+      "calls": 38555,
+      "self_ms": 95.80577300000002,
+      "cumulative_ms": 224.034735
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 713,
+      "function": "_initialize_lifting_line",
+      "calls": 5,
+      "self_ms": 0.038359000000000004,
+      "cumulative_ms": 195.791772
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/airplane.py",
+      "line": 434,
+      "function": "_calculate_geometry",
+      "calls": 1,
+      "self_ms": 35.479453,
+      "cumulative_ms": 113.67328600000002
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 531,
+      "function": "_initialize_unit_vector_dists",
+      "calls": 5,
+      "self_ms": 0.48209100000000005,
+      "cumulative_ms": 99.410967
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/_core/numeric.py",
+      "line": 323,
+      "function": "full",
+      "calls": 38555,
+      "self_ms": 51.775875000000006,
+      "cumulative_ms": 90.11651200000001
+    }
+  ],
+  "solve_profile_top": [
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/assessment_bench.py",
+      "line": 140,
+      "function": "<lambda>",
+      "calls": 1,
+      "self_ms": 0.0065650000000000005,
+      "cumulative_ms": 57.376781
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 1411,
+      "function": "solve_forces",
+      "calls": 1,
+      "self_ms": 0.339187,
+      "cumulative_ms": 57.370216
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 832,
+      "function": "_solve_nonlinear",
+      "calls": 1,
+      "self_ms": 11.339243,
+      "cumulative_ms": 47.585194
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/_core/einsumfunc.py",
+      "line": 1242,
+      "function": "einsum",
+      "calls": 104,
+      "self_ms": 0.103101,
+      "cumulative_ms": 15.048692
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy._core._multiarray_umath.c_einsum>",
+      "calls": 104,
+      "self_ms": 14.945591,
+      "cumulative_ms": 14.945591
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/_core/numeric.py",
+      "line": 1563,
+      "function": "cross",
+      "calls": 34,
+      "self_ms": 10.294848,
+      "cumulative_ms": 13.994860000000001
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 705,
+      "function": "_lifting_line_residual",
+      "calls": 12,
+      "self_ms": 0.32682700000000003,
+      "cumulative_ms": 10.064493
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 800,
+      "function": "_solve_linear",
+      "calls": 1,
+      "self_ms": 0.133304,
+      "cumulative_ms": 6.7734380000000005
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 557,
+      "function": "_calc_invariant_flow_properties",
+      "calls": 1,
+      "self_ms": 1.948414,
+      "cumulative_ms": 5.798357
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/linalg/_linalg.py",
+      "line": 374,
+      "function": "solve",
+      "calls": 12,
+      "self_ms": 4.754037,
+      "cumulative_ms": 5.102234000000001
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 732,
+      "function": "_get_section_lift",
+      "calls": 12,
+      "self_ms": 1.350206,
+      "cumulative_ms": 4.667986000000001
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 726,
+      "function": "_calc_v_i",
+      "calls": 13,
+      "self_ms": 0.16195500000000002,
+      "cumulative_ms": 3.2624100000000005
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 1075,
+      "function": "_get_control_point_coef",
+      "calls": 265,
+      "self_ms": 0.44147900000000007,
+      "cumulative_ms": 3.2210430000000003
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/scene.py",
+      "line": 927,
+      "function": "_integrate_forces_and_moments",
+      "calls": 1,
+      "self_ms": 0.43012100000000003,
+      "cumulative_ms": 2.6708870000000005
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/wing_segment.py",
+      "line": 1220,
+      "function": "get_cp_CL",
+      "calls": 65,
+      "self_ms": 0.033937,
+      "cumulative_ms": 2.471908
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/airfoil_db/airfoil.py",
+      "line": 815,
+      "function": "get_CL",
+      "calls": 70,
+      "self_ms": 1.659043,
+      "cumulative_ms": 2.45933
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/_core/numeric.py",
+      "line": 1489,
+      "function": "moveaxis",
+      "calls": 102,
+      "self_ms": 0.63126,
+      "cumulative_ms": 2.301408
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/_core/numeric.py",
+      "line": 1427,
+      "function": "normalize_axis_tuple",
+      "calls": 204,
+      "self_ms": 0.7901140000000001,
+      "cumulative_ms": 1.338151
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'astype' of 'numpy.ndarray' objects>",
+      "calls": 80,
+      "self_ms": 1.258787,
+      "cumulative_ms": 1.258787
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/lib/_type_check_impl.py",
+      "line": 368,
+      "function": "nan_to_num",
+      "calls": 2,
+      "self_ms": 0.271751,
+      "cumulative_ms": 0.988278
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/linalg/_linalg.py",
+      "line": 2615,
+      "function": "norm",
+      "calls": 34,
+      "self_ms": 0.32743300000000003,
+      "cumulative_ms": 0.737558
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/helpers.py",
+      "line": 151,
+      "function": "quat_trans",
+      "calls": 21,
+      "self_ms": 0.294791,
+      "cumulative_ms": 0.522703
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+      "calls": 121,
+      "self_ms": 0.514841,
+      "cumulative_ms": 0.514841
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/machupX/helpers.py",
+      "line": 169,
+      "function": "quat_inv_trans",
+      "calls": 5,
+      "self_ms": 0.323068,
+      "cumulative_ms": 0.41625100000000004
+    },
+    {
+      "file": "/Users/hoto/GitHub/MachUpX/.venv-bench/lib/python3.14/site-packages/numpy/lib/_ufunclike_impl.py",
+      "line": 145,
+      "function": "isneginf",
+      "calls": 2,
+      "self_ms": 0.326763,
+      "cumulative_ms": 0.326763
+    }
+  ],
+  "microbenchmarks": {
+    "constant_influence": {
+      "median_ms": 4.9504070047987625,
+      "min_ms": 4.52162598958239,
+      "max_ms": 6.147223000880331,
+      "samples_ms": [
+        4.9504070047987625,
+        4.553927996312268,
+        5.624962999718264,
+        4.645936991437338,
+        4.52162598958239,
+        5.379433001508005,
+        6.147223000880331
+      ]
+    },
+    "trailing_influence": {
+      "median_ms": 3.9979029970709234,
+      "min_ms": 3.9078590052668005,
+      "max_ms": 4.407856002217159,
+      "samples_ms": [
+        4.274896011338569,
+        3.9332759915851057,
+        3.9682079950580373,
+        4.15672299277503,
+        4.407856002217159,
+        3.9078590052668005,
+        3.9979029970709234
+      ]
+    },
+    "induced_velocity": {
+      "median_ms": 0.18884199380408973,
+      "min_ms": 0.18755000201053917,
+      "max_ms": 0.20574399968609214,
+      "samples_ms": [
+        0.20574399968609214,
+        0.18755000201053917,
+        0.18958600412588567,
+        0.18871499923989177,
+        0.1913640007842332,
+        0.18884199380408973,
+        0.1880830095615238
+      ]
+    },
+    "jacobian_assembly": {
+      "median_ms": 2.178219991037622,
+      "min_ms": 1.9296749960631132,
+      "max_ms": 3.0887930042808875,
+      "samples_ms": [
+        3.0887930042808875,
+        1.9296749960631132,
+        2.0913670014124364,
+        2.21703399438411,
+        2.1367320005083457,
+        2.178219991037622,
+        2.385946994763799
+      ]
+    },
+    "dense_linear_solve": {
+      "median_ms": 0.3194939927197993,
+      "min_ms": 0.31445200147572905,
+      "max_ms": 0.42465500882826746,
+      "samples_ms": [
+        0.3567120002117008,
+        0.3194939927197993,
+        0.42465500882826746,
+        0.42058499820996076,
+        0.3153340076096356,
+        0.3158730105496943,
+        0.31445200147572905
+      ]
+    }
+  }
+}

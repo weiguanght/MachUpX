@@ -1,0 +1,64 @@
+{
+  "original_matrix": {
+    "python_cache_off": {
+      "passed": 63,
+      "skipped": 0
+    },
+    "python_cache_on": {
+      "passed": 63,
+      "skipped": 0
+    },
+    "rust_jacobian_cache_off": {
+      "passed": 63,
+      "skipped": 0
+    },
+    "rust_trailing_cache_off": {
+      "passed": 63,
+      "skipped": 0
+    },
+    "rust_cache_off": {
+      "passed": 63,
+      "skipped": 0
+    },
+    "rust_cache_on": {
+      "passed": 63,
+      "skipped": 0
+    },
+    "auto_cache_on": {
+      "passed": 63,
+      "skipped": 0
+    }
+  },
+  "default_auto": {
+    "passed": 221,
+    "skipped": 0
+  },
+  "extension_absent": {
+    "passed": 160,
+    "skipped": 61
+  },
+  "rust_core_release": {
+    "passed": 7,
+    "failed": 0
+  },
+  "clippy_warnings_denied": "passed",
+  "native_sdist_rebuild": "passed",
+  "benchmark_sources_match_current": true,
+  "benchmark_comparisons": 30,
+  "gamma_max_abs_diff": 0.0,
+  "forces_moments_max_abs_diff": 0.0,
+  "python_wheel_matches_current_sources": true,
+  "native_sdist_matches_current_kernel_sources": true,
+  "current_auto": {
+    "requested": "auto",
+    "jacobian": "rust",
+    "trailing": "rust",
+    "native_api_version": 1,
+    "calls": {
+      "jacobian": 0,
+      "trailing": 0
+    },
+    "airfoil_cache": true
+  },
+  "rust_registry_dependency_count": 24
+}

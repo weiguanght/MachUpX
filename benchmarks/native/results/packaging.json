@@ -1,0 +1,39 @@
+{
+  "python": {
+    "wheel": "machupx-2.7.2-py3-none-any.whl",
+    "requires_python": ">=3.6.0",
+    "dependencies": [
+      "numpy>=1.18",
+      "scipy>=1.4",
+      "matplotlib",
+      "numpy-stl",
+      "airfoil_db>=1.4.3",
+      "pytest; extra == \"test\""
+    ],
+    "licenses": [
+      "machupx-2.7.2.dist-info/licenses/LICENSE"
+    ]
+  },
+  "native": {
+    "wheel": "machupx_native-0.1.0-cp39-abi3-macosx_10_12_x86_64.whl",
+    "requires_python": ">=3.9",
+    "dependencies": [
+      "numpy>=1.24"
+    ],
+    "licenses": [
+      "machupx_native-0.1.0.dist-info/licenses/LICENSE"
+    ],
+    "sdist_sources": [
+      "machupx_native-0.1.0/Cargo.lock",
+      "machupx_native-0.1.0/Cargo.toml",
+      "machupx_native-0.1.0/LICENSE",
+      "machupx_native-0.1.0/machupx-core/Cargo.toml",
+      "machupx_native-0.1.0/machupx-core/LICENSE",
+      "machupx_native-0.1.0/machupx-core/src/lib.rs",
+      "machupx_native-0.1.0/machupx-python/Cargo.toml",
+      "machupx_native-0.1.0/machupx-python/LICENSE",
+      "machupx_native-0.1.0/machupx-python/src/lib.rs",
+      "machupx_native-0.1.0/pyproject.toml"
+    ]
+  }
+}

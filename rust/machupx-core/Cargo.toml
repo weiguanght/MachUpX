@@ -1,0 +1,7 @@
+[package]
+name = "machupx-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Python-independent float64 numerical kernels for MachUpX"
+publish = false

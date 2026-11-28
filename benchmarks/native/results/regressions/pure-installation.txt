@@ -1,0 +1,9 @@
+Found existing installation: machupx-native 0.1.0
+Uninstalling machupx-native-0.1.0:
+  Successfully uninstalled machupx-native-0.1.0
+Processing ./dist/native/machupx_native-0.1.0-cp39-abi3-macosx_10_12_x86_64.whl
+Installing collected packages: machupx-native
+Successfully installed machupx-native-0.1.0
+
+[notice] A new release of pip is available: 25.3 -> 26.3
+[notice] To update, run: pip install --upgrade pip

@@ -17,6 +17,8 @@ from machupX.helpers import quat_inv_trans, quat_trans, check_filepath, import_v
 from machupX.airplane import Airplane
 from machupX.standard_atmosphere import StandardAtmosphere
 from machupX.exceptions import SolverNotConvergedError, MaxIterationError
+from machupX._backends import NumericalBackend
+from machupX._numerics import JacobianInputs, TrailingInputs
 
 
 class Scene:
@@ -28,13 +30,22 @@ class Scene:
         Dictionary or path to the JSON object specifying the scene parameters (see
         'Creating Input Files for MachUp'). If not specified, all default values are chosen.
 
+    backend : str, optional
+        "auto" (default), "python", "rust", "rust_jacobian", or "rust_trailing".
+        Overrides solver.backend in the input. Explicit Rust choices require the
+        optional machupx-native extension; auto uses Python when it is absent.
+
+    airfoil_cache : bool, optional
+        Reuse airfoil database interpolators (default True). Overrides
+        solver.airfoil_cache. Independent of the numerical backend.
+
     Raises
     ------
     IOError
         If input filepath or filename is invalid
     """
 
-    def __init__(self, scene_input={}):
+    def __init__(self, scene_input={}, *, backend=None, airfoil_cache=None):
 
         np.set_printoptions(threshold=1000000, linewidth=10000)
 
@@ -48,13 +59,21 @@ class Scene:
         self._solved = False
 
         # Import information from the input
-        self._load_params(scene_input)
+        self._load_params(scene_input, backend=backend, airfoil_cache=airfoil_cache)
 
         # Set the error handling state
         self.set_err_state()
 
 
-    def _load_params(self, scene_input):
+    @property
+    def backend_info(self):
+        """Requested/effective kernels and call counts for this Scene only."""
+        info = self._backend.info
+        info["airfoil_cache"] = self._airfoil_cache_enabled
+        return info
+
+
+    def _load_params(self, scene_input, backend=None, airfoil_cache=None):
         # Loads JSON object and stores input parameters and aircraft
 
         # File
@@ -73,6 +92,11 @@ class Scene:
 
         # Store solver parameters
         solver_params = self._input_dict.get("solver", {})
+        requested_backend = solver_params.get("backend", "auto") if backend is None else backend
+        self._backend = NumericalBackend(requested_backend)
+        self._airfoil_cache_enabled = solver_params.get("airfoil_cache", True) if airfoil_cache is None else airfoil_cache
+        if not isinstance(self._airfoil_cache_enabled, bool):
+            raise TypeError("airfoil_cache must be a bool")
         self._solver_type = solver_params.get("type", "nonlinear")
         self._solver_convergence = solver_params.get("convergence", 1e-10)
         self._solver_relaxation = solver_params.get("relaxation", 1.0)
@@ -610,28 +634,20 @@ class Scene:
             self._u_trailing_0 = self._u_trailing_0/np.linalg.norm(self._u_trailing_0, axis=-1, keepdims=True)
             self._u_trailing_1 = self._u_trailing_1/np.linalg.norm(self._u_trailing_1, axis=-1, keepdims=True)
 
-        # Calculate V_ji
-        # Influence of vortex segment 0 after the joint; ignore if the radius goes to zero.
-        # Problem is, if the radius almost goes to zero, that can blow up the influence matrix without making it a nan.
-        # The where statement I've added can take care of this, but then the decision has to be made as to where to cut
-        # it off. I'm loathe to make such a model-specific decision here... Maybe we could make this a user parameter?
-        # I don't trust most users to use this responsibly though. Not sure what to do. For now, I've set the cutoff very
-        # low, so it shouldn't really ever kick in.
-        # This should really be fixed by implementing wake relaxation.
-        denom = (self._r_0_joint_mag*(self._r_0_joint_mag-np.einsum('ijk,ijk->ij', self._u_trailing_0[np.newaxis], self._r_0_joint)))
-        if (np.abs(denom)<self._impingement_threshold).any():
-            warnings.warn("""MachUpX detected a trailing vortex impinging upon a control point. This can lead to greatly exaggerated induced velocities at the control point. See "Common Issues" in the documentation for more information. This warning can be suppressed by reducing "impingement_threshold" in the solver parameters.""")
-        V_ji_due_to_0 = np.where(denom[:,:,np.newaxis]>1e-13, np.nan_to_num(-np.cross(self._u_trailing_0, self._r_0_joint)/denom[:,:,np.newaxis]), 0.0)
-
-        # Influence of vortex segment 1 after the joint
-        denom = (self._r_1_joint_mag*(self._r_1_joint_mag-np.einsum('ijk,ijk->ij', self._u_trailing_1[np.newaxis], self._r_1_joint)))
-        if (np.abs(denom)<self._impingement_threshold).any():
-            warnings.warn("""MachUpX detected a trailing vortex impinging upon a control point. This can lead to greatly exaggerated induced velocities at the control point. See "Common Issues" in the documentation for more information. This warning can be suppressed by reducing "impingement_threshold" in the solver parameters.""")
-        V_ji_due_to_1 = np.where(denom[:,:,np.newaxis]>1e-13, np.nan_to_num(np.cross(self._u_trailing_1, self._r_1_joint)/denom[:,:,np.newaxis]), 0.0)
-
-        # Sum
-        # In my definition of V_ji, the first index is the control point, the second index is the horseshoe vortex, and the third index is the vector components
-        self._V_ji = 1/(4*np.pi)*(V_ji_due_to_0+self._V_ji_const+V_ji_due_to_1)
+        # Preserve the positive-denominator numerical cutoff (1e-13), independent
+        # of the configurable impingement-warning threshold.
+        # The first axis is the control point; the second is the horseshoe vortex.
+        self._V_ji, _ = self._backend.trailing(TrailingInputs(
+            n=self._N,
+            warning_threshold=self._impingement_threshold,
+            r0=self._r_0_joint,
+            r1=self._r_1_joint,
+            mag0=self._r_0_joint_mag,
+            mag1=self._r_1_joint_mag,
+            u0=self._u_trailing_0,
+            u1=self._u_trailing_1,
+            constant=self._V_ji_const,
+        ))
 
         # Get effective freesream and calculate initial approximation for airfoil parameters (Re and M are only used in the linear solution)
         if self._use_in_plane:
@@ -857,40 +873,32 @@ class Scene:
             R = self._lifting_line_residual(self._gamma)
             error = np.linalg.norm(R)
 
-            # Intermediate calcs
-            if self._use_in_plane:
-                v_iji = np.einsum('ijk,ijk->ij', self._v_i_in_plane[:,np.newaxis,:], V_ji)
-            else:
-                v_iji = np.einsum('ijk,ijk->ij', self._v_i[:,np.newaxis,:], V_ji)
-
-            # Caclulate Jacobian
-            J[:,:] = (2*self._gamma/self._w_i_mag)[:,np.newaxis]*(np.einsum('ijk,ijk->ij', self._w_i[:,np.newaxis,:], np.cross(V_ji, self._dl)))
-
-            if self._use_total_velocity:
-                J[:,:] -= (2*self._dS*self._CL)[:,np.newaxis]*v_iji # Comes from taking the derivative of V_i^2 with respect to gamma
-
-            if self._use_in_plane:
-                CL_gamma_Re = self._CLRe[:,np.newaxis]*self._c_bar/(self._nu*self._V_i_in_plane)[:,np.newaxis]*v_iji
-                CL_gamma_M = self._CLM[:,np.newaxis]/(self._a*self._V_i_in_plane)[:,np.newaxis]*v_iji
-            else:
-                CL_gamma_Re = self._CLRe[:,np.newaxis]*self._c_bar/(self._nu*self._V_i)[:,np.newaxis]*v_iji
-                CL_gamma_M = self._CLM[:,np.newaxis]/(self._a*self._V_i)[:,np.newaxis]*v_iji
-
-            CL_gamma_alpha = self._CLa[:,np.newaxis]*(self._v_a[:,np.newaxis]*np.einsum('ijk,ijk->ij', V_ji, self._u_n[:,np.newaxis])-self._v_n[:,np.newaxis]*np.einsum('ijk,ijk->ij', V_ji, self._u_a[:,np.newaxis]))/(self._v_n*self._v_n+self._v_a*self._v_a)[:,np.newaxis]
-
-            if self._use_total_velocity:
-                if self._use_in_plane:
-                    J[:,:] -= (self._V_i_in_plane_2*self._dS)[:,np.newaxis]*(CL_gamma_alpha+CL_gamma_Re+CL_gamma_M)
-                else:
-                    J[:,:] -= (self._V_i_2*self._dS)[:,np.newaxis]*(CL_gamma_alpha+CL_gamma_Re+CL_gamma_M)
-            else:
-                if self._use_in_plane:
-                    J[:,:] -= (self._V_inf_in_plane*self._V_inf_in_plane*self._dS)[:,np.newaxis]*(CL_gamma_alpha+CL_gamma_Re+CL_gamma_M)
-                else:
-                    J[:,:] -= (self._V_inf*self._V_inf*self._dS)[:,np.newaxis]*(CL_gamma_alpha+CL_gamma_Re+CL_gamma_M)
-
-            diag_ind = np.diag_indices(self._N)
-            J[diag_ind] += 2*self._w_i_mag
+            # Only matrix assembly is backend-specific; residuals/Newton/LAPACK stay here.
+            self._backend.jacobian(JacobianInputs(
+                n=self._N,
+                use_total_velocity=bool(self._use_total_velocity),
+                influence=V_ji,
+                local_velocity=self._v_i_in_plane if self._use_in_plane else self._v_i,
+                w=self._w_i,
+                dl=self._dl,
+                u_a=self._u_a,
+                u_n=self._u_n,
+                gamma=self._gamma,
+                w_mag=self._w_i_mag,
+                ds=self._dS,
+                cl=self._CL,
+                cla=self._CLa,
+                cl_re=self._CLRe,
+                cl_m=self._CLM,
+                chord=self._c_bar,
+                nu=self._nu,
+                sos=self._a,
+                speed=self._V_i_in_plane if self._use_in_plane else self._V_i,
+                speed_sq=self._V_i_in_plane_2 if self._use_in_plane else self._V_i_2,
+                freestream_speed=self._V_inf_in_plane if self._use_in_plane else self._V_inf,
+                v_a=self._v_a,
+                v_n=self._v_n,
+            ), J)
 
             # Get gamma update
             dGamma = np.linalg.solve(J, -R)
