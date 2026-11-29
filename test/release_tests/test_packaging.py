@@ -34,9 +34,10 @@ def test_matching_versions():
 @pytest.mark.parametrize("target", ["python"] + list(release.TARGETS))
 def test_bundles_contain_separate_payload_and_checksums(tmp_path, target):
     wheel = fake_wheel(tmp_path, target)
+    wheels = [wheel] if target == "python" else [wheel, fake_wheel(tmp_path, "python")]
     sdist = tmp_path / "machupx-2.8.0.tar.gz"
     sdist.write_bytes(b"source")
-    path = release.bundle(target, [wheel], tmp_path / "release", sdist, revision="test-revision")
+    path = release.bundle(target, wheels, tmp_path / "release", sdist, revision="test-revision")
     if path.suffix == ".zip":
         with zipfile.ZipFile(path) as archive:
             content = {Path(n).name: archive.read(n) for n in archive.namelist()}
@@ -50,6 +51,14 @@ def test_bundles_contain_separate_payload_and_checksums(tmp_path, target):
     assert manifest["files"][wheel.name] == release.sha256(wheel)
     assert (sdist.name in content) == (target == "python")
     assert "INSTALL.txt" in content and "LICENSE" in content
+    if target != "python":
+        assert "machupx-2.8.0-py3-none-any.whl" in content
+        assert "install.py" in content and "quickstart.py" in content
+        assert target.encode() in content["install.py"]
+        assert b"@TARGET@" not in content["install.py"]
+        assert b"@VERSION@" not in content["install.py"]
+        for name in release.launchers(target):
+            assert name in content
 
 
 def test_wrong_version_or_platform_is_rejected(tmp_path):
@@ -61,6 +70,8 @@ def test_wrong_version_or_platform_is_rejected(tmp_path):
         release.validate_wheel(linux, "windows-x86_64")
     with pytest.raises(ValueError):
         release.bundle("linux-x86_64", [linux, linux], tmp_path)
+    with pytest.raises(ValueError):
+        release.bundle("linux-x86_64", [linux], tmp_path)
 
 
 def test_cannot_publish_incomplete_matrix(tmp_path):
@@ -78,7 +89,7 @@ def test_complete_matrix_produces_checksum_for_every_asset(tmp_path):
              "machupx-2.8.0.tar.gz", "machupx_native-2.8.0.tar.gz", "MachUpX-2.8.0-source.tar.gz"]
     for target in release.TARGETS:
         suffix = ".zip" if target.startswith("windows") else ".tar.gz"
-        names.append("MachUpX-2.8.0-rust-" + target + suffix)
+        names.append("MachUpX-2.8.0-" + target + suffix)
     for name in names:
         (tmp_path / name).write_bytes(b"test payload")
     release.finalize(tmp_path)

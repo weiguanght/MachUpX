@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/release.yml
       - tools/release*.py
+      - tools/install_release.py
+      - tools/check_release_archive.py
       - setup.py
       - pyproject.toml
       - MANIFEST.in
@@ -132,11 +134,13 @@ jobs:
           if [ "${{ matrix.platform }}" = linux-x86_64 ]; then
             python -m pytest -q test --numerical-backend=rust
           fi
-      - name: Package only the native extension
-        run: python tools/release.py bundle --target ${{ matrix.platform }} --wheel native-dist/*.whl --out release
+      - name: Package Python and native extension together with installers
+        run: python tools/release.py bundle --target ${{ matrix.platform }} --wheel native-dist/*.whl python-dist/*.whl --out release
+      - name: Test novice install/run scripts from extracted archive
+        run: python tools/check_release_archive.py release/*
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: rust-${{ matrix.platform }}
+          name: platform-${{ matrix.platform }}
           path: release/*
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -193,7 +197,7 @@ jobs:
           python-version: "3.11"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          pattern: rust-*
+          pattern: platform-*
           path: release
           merge-multiple: true
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4

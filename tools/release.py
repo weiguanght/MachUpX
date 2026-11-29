@@ -1,4 +1,4 @@
-"""Assemble separate Python/native release bundles (stdlib only, Python 3.9+)."""
+"""Assemble ready-to-install platform release bundles (stdlib only, Python 3.9+)."""
 
 import argparse
 import ast
@@ -90,11 +90,28 @@ CI validates regular CPython 3.9, 3.11 and 3.14 on Linux, and 3.11 on each nativ
 platform. The optional Rust extension requires regular CPython >=3.9 and NumPy
 >=1.24. Free-threaded Python and PyPy are not covered by the native wheels.
 """
-    return common + """Install the Python wheel from the separate python-any archive first, then:
+    return common + """Both Python and native wheels are included: no separate downloads or assembly.
+First install regular CPython >=3.9 of the matching architecture, then extract
+the archive into a writable directory (do not run inside the archive viewer).
 
-    python -m pip install ./<the machupx_native wheel in this directory>.whl
+Windows: double-click install.cmd, then run.cmd.
+macOS: double-click install.command, then run.command. If blocked by system
+       permissions, open Terminal here and run: sh install.command
+Linux: run sh install.sh, then sh run.sh.
 
-Select the wheel for the architecture of your Python interpreter, not only the
+The installer creates .venv in this directory, installs both wheels, downloads
+runtime dependencies via pip, and checks that Rust loads. Nothing is installed
+globally; no Rust compiler is required. The run script executes a small built-in
+wing example. Use .venv/bin/python (Windows .venv\\Scripts\\python.exe) for your
+own scripts, or activate that environment. Keep the extracted directory in place;
+virtual environments are not portable. Delete it to uninstall. Re-run install
+to retry after a network failure. Linux may need the python3-venv OS package.
+
+For manual installation with an existing environment:
+
+    python -m pip install ./machupx-2.8.0-py3-none-any.whl ./<native-wheel>.whl
+
+Select the archive for the architecture of your Python interpreter, not only the
 physical CPU. cp39-abi3 covers regular (GIL-enabled) CPython 3.9+; free-threaded
 Python, PyPy and 32-bit interpreters are not covered. NumPy >=1.24 is required.
 Linux requires glibc >=2.28 (not Alpine/musl); macOS requires >=10.12 on Intel or
@@ -112,9 +129,15 @@ does not silently fall back. The numerical Rust kernels are not a full solver.
 
 def bundle(target, wheels, out, sdist=None, revision=None):
     wheels = [Path(p) for p in wheels]
-    if len(wheels) != 1:
-        raise ValueError("each bundle must contain exactly one wheel")
-    wheel_info = validate_wheel(wheels[0], target)
+    expected_count = 1 if target == "python" else 2
+    if len(wheels) != expected_count or len({p.name for p in wheels}) != expected_count:
+        raise ValueError("bundle must contain exactly {} distinct wheel(s)".format(expected_count))
+    wheel_info = {}
+    for wheel in wheels:
+        kind = target if wheel.name.startswith("machupx_native-") else "python"
+        wheel_info[kind] = validate_wheel(wheel, kind)
+    if set(wheel_info) != ({"python"} if target == "python" else {"python", target}):
+        raise ValueError("platform bundle must contain both Python and native wheels")
     payload = list(wheels)
     if target == "python":
         if sdist is None or not Path(sdist).is_file():
@@ -122,15 +145,13 @@ def bundle(target, wheels, out, sdist=None, revision=None):
         payload.append(Path(sdist))
     if revision is None:
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    name = "MachUpX-{version}-{kind}-{target}".format(
-        version=VERSION, kind="python" if target == "python" else "rust",
-        target="any" if target == "python" else target)
+    name = "MachUpX-" + VERSION + "-" + ("python-any" if target == "python" else target)
     suffix = ".zip" if target == "python" or target.startswith("windows") else ".tar.gz"
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     destination = out / (name + suffix)
     manifest = {"release": "v" + VERSION, "revision": revision, "target": target,
-                "wheel": wheel_info,
+                "wheels": wheel_info,
                 "files": {p.name: sha256(p) for p in payload}}
     with tempfile.TemporaryDirectory() as temporary:
         stage = Path(temporary) / name
@@ -140,6 +161,15 @@ def bundle(target, wheels, out, sdist=None, revision=None):
         (stage / "LICENSE").write_bytes((ROOT / "LICENSE").read_bytes())
         (stage / "INSTALL.txt").write_text(install_text(target), encoding="utf-8")
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        if target != "python":
+            installer = (ROOT / "tools/install_release.py").read_text(encoding="utf-8")
+            installer = installer.replace("@TARGET@", target).replace("@VERSION@", VERSION)
+            (stage / "install.py").write_text(installer, encoding="utf-8")
+            (stage / "quickstart.py").write_bytes((ROOT / "tools/release_quickstart.py").read_bytes())
+            for filename, content in launchers(target).items():
+                path = stage / filename
+                path.write_bytes(content.encode("utf-8"))
+                path.chmod(0o755)
         if suffix == ".zip":
             with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
                 for p in sorted(stage.iterdir()):
@@ -149,6 +179,26 @@ def bundle(target, wheels, out, sdist=None, revision=None):
                 archive.add(stage, arcname=name)
     print(destination)
     return destination
+
+
+def launchers(target):
+    if target.startswith("windows"):
+        return {
+            "install.cmd": ('@echo off\r\ncd /d "%~dp0"\r\n'
+                            'python -c "import sys; assert sys.version_info >= (3,9)" >nul 2>&1\r\n'
+                            'if %ERRORLEVEL% EQU 0 (\r\n  python "%~dp0install.py"\r\n'
+                            ') else (\r\n  py -3 "%~dp0install.py"\r\n)\r\n'
+                            'set "RESULT=%ERRORLEVEL%"\r\nif not "%MACHUPX_NONINTERACTIVE%"=="1" pause\r\nexit /b %RESULT%\r\n'),
+            "run.cmd": ('@echo off\r\ncd /d "%~dp0"\r\n'
+                        '"%~dp0.venv\\Scripts\\python.exe" "%~dp0quickstart.py" %*\r\n'
+                        'set "RESULT=%ERRORLEVEL%"\r\nif not "%MACHUPX_NONINTERACTIVE%"=="1" pause\r\nexit /b %RESULT%\r\n')}
+    suffix = ".command" if target.startswith("macos") else ".sh"
+    header = '#!/bin/sh\ncd -- "$(dirname -- "$0")" || exit 1\n'
+    footer = ('result=$?\nif [ "${MACHUPX_NONINTERACTIVE:-0}" != 1 ]; then\n'
+              '  printf "\\nPress Return to close..."\n  read -r ignored\nfi\nexit "$result"\n'
+              if target.startswith("macos") else 'exit $?\n')
+    return {"install" + suffix: header + 'python3 ./install.py\n' + footer,
+            "run" + suffix: header + '"./.venv/bin/python" ./quickstart.py "$@"\n' + footer}
 
 
 def finalize(directory):
@@ -161,7 +211,7 @@ def finalize(directory):
                 "MachUpX-" + VERSION + "-source.tar.gz"}
     for target in TARGETS:
         suffix = ".zip" if target.startswith("windows") else ".tar.gz"
-        expected.add("MachUpX-" + VERSION + "-rust-" + target + suffix)
+        expected.add("MachUpX-" + VERSION + "-" + target + suffix)
     if names != expected:
         raise ValueError("incomplete/unexpected release assets: missing={}, extra={}".format(
             sorted(expected - names), sorted(names - expected)))

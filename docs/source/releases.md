@@ -6,9 +6,14 @@
 
 ## 包的分工
 
-- `python-any.zip`：平台无关的 Python wheel 与 sdist。只安装它就可使用 Python 后端。
-- `rust-<系统>-<架构>.zip/.tar.gz`：相应平台编译好的 `machupx-native` wheel。
-  安装二进制 wheel 不需要 Rust 编译器。按解释器架构选择，而不是只看 CPU。
+- `MachUpX-2.8.0-<系统>-<架构>.zip/.tar.gz`：**新手首选**，同时包含 Python wheel 和
+  对应平台 `machupx-native` wheel，无需自己组装。安装匹配的 Python 3.9+ 后完整解压：
+  Windows 双击 `install.cmd` / `run.cmd`，macOS 双击 `install.command` / `run.command`，
+  Linux 执行 `sh install.sh` / `sh run.sh`。自动创建 `.venv`、安装两个包并下载依赖。
+  macOS 如遇权限限制，可在终端用 `sh install.command` 执行。安装后不要移动目录。
+- `python-any.zip`：可选的纯 Python wheel 与 sdist，适合不需要 Rust 的用户；
+  新手使用前述平台安装包时**不需要**再下载这个包。
+- 安装二进制 wheel 不需要 Rust 编译器。按解释器架构选择，而不是只看 CPU。
 - 原生包使用常规 CPython >=3.9 的稳定 ABI `cp39-abi3`；不含 free-threaded/PyPy 版本。
 - Linux glibc >=2.28；macOS 扩展最低 Intel 10.12 / Apple Silicon 11；Windows x64/ARM64。
   Python 科学计算依赖可能要求更新系统。没有 musl、32 位或 GPU 构建。
@@ -39,6 +44,8 @@ maturin sdist --manifest-path rust/machupx-python/Cargo.toml --out native-source
 `tools/release.py` 校验版本、wheel 的实际 METADATA/ABI/平台，构造压缩包并生成校验清单。
 `tools/release_smoke.py` 必须在安装 wheel 后从源码树外运行，检查包确实来自安装目录，
 比较 Python/Rust 的结果，并运行真正的双进程复用及设计扫描。
+`tools/check_release_archive.py` 从带空格的临时路径解压实际包，执行对应系统的安装/运行
+启动脚本和新虚拟环境数值测试，验证新手流程，而不只是检查压缩包里有文件。
 
 发布新版本时同步修改 `setup.py`、两个 Rust crate 的版本、`Cargo.lock`、文档版本、
 `tools/release.py` 和 workflow/发布说明中的版本，然后通过 PR 验证。

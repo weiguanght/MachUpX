@@ -1,8 +1,8 @@
 # Installation
 
 For the refactored fork, use the [prebuilt Release packages](releases.md): the
-Python wheel is universal and Rust extensions are separate, optional platform
-wheels. Installing these wheels does not require a Rust compiler. The historical
+platform archives include both Python and Rust wheels plus install/run scripts;
+a standalone Python wheel remains optional. Installing these wheels does not require a Rust compiler. The historical
 upstream/source installation instructions below remain available.
 
 ## Prerequisites
