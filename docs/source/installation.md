@@ -1,5 +1,10 @@
 # Installation
 
+For the refactored fork, use the [prebuilt Release packages](releases.md): the
+Python wheel is universal and Rust extensions are separate, optional platform
+wheels. Installing these wheels does not require a Rust compiler. The historical
+upstream/source installation instructions below remain available.
+
 ## Prerequisites
 
 Version 2 of MachUpX is dependent upon the AirfoilDatabase package, also distributed by the USU AeroLab. The source code for AirfoilDatabase can be found on our [Github page](https://github.com/usuaero/AirfoilDatabase). **Before installing MachUpX, you will need to download and install AirfoilDatabase.**

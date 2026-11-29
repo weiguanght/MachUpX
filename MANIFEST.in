@@ -1,0 +1,13 @@
+include LICENSE README.md pyproject.toml
+recursive-include machupX *.py
+prune machupX/obsolete
+prune benchmarks
+prune build
+prune dev
+prune dist
+prune docs
+prune examples
+prune rust
+prune test
+prune tools
+global-exclude __pycache__ *.py[cod] .DS_Store

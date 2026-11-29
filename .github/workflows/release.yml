@@ -1,0 +1,220 @@
+name: Release packages
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - .github/workflows/release.yml
+      - tools/release*.py
+      - setup.py
+      - pyproject.toml
+      - MANIFEST.in
+      - rust/**
+      - machupX/**
+      - test/**
+  push:
+    tags: ["v2.8.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MPLBACKEND: Agg
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  python:
+    name: Python distributions and Rust source
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: "1.95.0"
+          components: clippy, rustfmt
+      - name: Check matching versions and tag
+        env:
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+        run: |
+          python tools/release.py check ${RELEASE_TAG:+--tag "$RELEASE_TAG"}
+          cargo fmt --manifest-path rust/Cargo.toml --all -- --check
+          cargo test --manifest-path rust/Cargo.toml --locked -p machupx-core
+          cargo clippy --manifest-path rust/Cargo.toml --locked --all-targets -- -D warnings
+      - name: Build independent distributions
+        run: |
+          python -m pip install build twine 'maturin==1.16.0' pytest
+          python -m build
+          maturin sdist --manifest-path rust/machupx-python/Cargo.toml --out native-source
+          python -m twine check dist/* native-source/*
+          python -m pytest -q test/release_tests
+          python tools/release.py bundle --target python --wheel dist/*.whl --sdist dist/machupx-2.8.0.tar.gz --out release
+          cp dist/* native-source/* release/
+          git archive --format=tar.gz --prefix=MachUpX-2.8.0/ HEAD > release/MachUpX-2.8.0-source.tar.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: python-distributions
+          path: release/*
+          if-no-files-found: error
+
+  native:
+    name: Rust / ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x86_64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            manylinux: "2_28"
+          - platform: linux-aarch64
+            os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            manylinux: "2_28"
+          - platform: macos-x86_64
+            os: macos-15-intel
+            target: x86_64-apple-darwin
+            deployment: "10.12"
+          - platform: macos-arm64
+            os: macos-14
+            target: aarch64-apple-darwin
+            deployment: "11.0"
+          - platform: windows-x86_64
+            os: windows-2022
+            target: x86_64-pc-windows-msvc
+          - platform: windows-arm64
+            os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Build platform wheel
+        uses: PyO3/maturin-action@423a6347767a8b16e65c2a7a7042e4a921528da8 # v1
+        env:
+          MACOSX_DEPLOYMENT_TARGET: ${{ matrix.deployment }}
+        with:
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          rust-toolchain: "1.95.0"
+          maturin-version: "1.16.0"
+          args: --release --locked --manifest-path rust/machupx-python/Cargo.toml --out native-dist -i python3.11
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: python-distributions
+          path: python-dist
+      - name: Install both wheels (not an editable/source install)
+        run: python -m pip install python-dist/*.whl native-dist/*.whl pytest
+      - name: Validate installed wheels outside checkout
+        working-directory: ${{ runner.temp }}
+        run: python "$GITHUB_WORKSPACE/tools/release_smoke.py" --native
+      - name: Independent numerical and spawn regression tests
+        run: |
+          python -m pytest -q test/numerics_tests --numerical-backend=rust
+          if [ "${{ matrix.platform }}" = linux-x86_64 ]; then
+            python -m pytest -q test --numerical-backend=rust
+          fi
+      - name: Package only the native extension
+        run: python tools/release.py bundle --target ${{ matrix.platform }} --wheel native-dist/*.whl --out release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rust-${{ matrix.platform }}
+          path: release/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: wheel-${{ matrix.platform }}
+          path: native-dist/*.whl
+          if-no-files-found: error
+    needs: python
+
+  compatibility:
+    name: Installed wheels / CPython ${{ matrix.python }}
+    needs: [python, native]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.14"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: python-distributions
+          path: python-dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: wheel-linux-x86_64
+          path: native-dist
+      - name: Validate pure-Python wheel without extension
+        run: |
+          python -m pip install python-dist/*.whl
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/tools/release_smoke.py"
+      - name: Validate abi3 extension on another interpreter
+        run: |
+          python -m pip install native-dist/*.whl
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/tools/release_smoke.py" --native
+
+  release:
+    name: Assemble and publish release
+    needs: [python, native, compatibility]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: rust-*
+          path: release
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: python-distributions
+          path: release
+      - name: Reject incomplete matrices and generate checksums
+        run: python tools/release.py finalize release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-assets
+          path: release/*
+          if-no-files-found: error
+      - name: Publish only after every build and test succeeds
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python tools/release.py check --tag "$RELEASE_TAG"
+          gh release create "$RELEASE_TAG" release/* --verify-tag --latest \
+            --title "MachUpX $RELEASE_TAG — first Rust refactor release" \
+            --notes-file docs/releases/v2.8.0.md

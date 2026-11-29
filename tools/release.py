@@ -1,0 +1,194 @@
+"""Assemble separate Python/native release bundles (stdlib only, Python 3.9+)."""
+
+import argparse
+import ast
+from email.parser import Parser
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+import tempfile
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = "2.8.0"
+TARGETS = {
+    "linux-x86_64": "manylinux_2_28_x86_64",
+    "linux-aarch64": "manylinux_2_28_aarch64",
+    "macos-x86_64": "macosx_10_12_x86_64",
+    "macos-arm64": "macosx_11_0_arm64",
+    "windows-x86_64": "win_amd64",
+    "windows-arm64": "win_arm64",
+}
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def check_versions(tag=None):
+    tree = ast.parse((ROOT / "setup.py").read_text(encoding="utf-8"))
+    setup = next(n for n in ast.walk(tree) if isinstance(n, ast.Call)
+                 and isinstance(n.func, ast.Name) and n.func.id == "setup")
+    version = next(ast.literal_eval(k.value) for k in setup.keywords if k.arg == "version")
+    if version != VERSION:
+        raise ValueError("Python version differs from release version")
+    for name in ("machupx-core", "machupx-python"):
+        manifest = (ROOT / "rust" / name / "Cargo.toml").read_text(encoding="utf-8")
+        if re.search(r'^version = "([^"]+)"', manifest, re.M).group(1) != VERSION:
+            raise ValueError("Rust version differs from release version")
+    if tag is not None and tag != "v" + VERSION:
+        raise ValueError("release tag differs from package versions")
+
+
+def validate_wheel(path, target):
+    path = Path(path)
+    with zipfile.ZipFile(path) as wheel:
+        metadata_name, = [n for n in wheel.namelist() if n.endswith(".dist-info/METADATA")]
+        wheel_name, = [n for n in wheel.namelist() if n.endswith(".dist-info/WHEEL")]
+        metadata = Parser().parsestr(wheel.read(metadata_name).decode("utf-8"))
+        tags = Parser().parsestr(wheel.read(wheel_name).decode("utf-8")).get_all("Tag")
+    expected = "MachUpX" if target == "python" else "machupx-native"
+    normalize = lambda s: re.sub(r"[-_.]+", "-", s).lower()
+    if normalize(metadata["Name"]) != normalize(expected) or metadata["Version"] != VERSION:
+        raise ValueError("unexpected wheel name or version: " + path.name)
+    if target == "python":
+        if tags != ["py3-none-any"] or not path.name.endswith("-py3-none-any.whl"):
+            raise ValueError("Python wheel must be architecture independent")
+    else:
+        platform_tag = TARGETS[target]
+        expected_tag = "cp39-abi3-" + platform_tag
+        if expected_tag not in tags or not path.name.endswith("-" + platform_tag + ".whl"):
+            raise ValueError("native wheel has unexpected ABI/platform: " + path.name)
+    return {"name": metadata["Name"], "version": metadata["Version"], "tags": tags}
+
+
+def install_text(target):
+    common = """MachUpX {version} — {target}
+
+Use a virtual environment and Python's pip to install wheels; do not copy the
+shared library into system directories. Python, pip and runtime dependencies
+are NOT bundled. pip needs an index/network or a separately prepared wheelhouse.
+There is no standalone executable or statically linked Rust SDK in this archive.
+
+""".format(version=VERSION, target=target)
+    if target == "python":
+        return common + """This pure-Python wheel is shared by every OS/architecture; it does not require
+Rust or the native extension. The .tar.gz beside it is the Python source package.
+
+    python -m pip install ./machupx-2.8.0-py3-none-any.whl
+
+The Python package retains its >=3.6 metadata; scans require >=3.7. This release's
+CI validates regular CPython 3.9, 3.11 and 3.14 on Linux, and 3.11 on each native
+platform. The optional Rust extension requires regular CPython >=3.9 and NumPy
+>=1.24. Free-threaded Python and PyPy are not covered by the native wheels.
+"""
+    return common + """Install the Python wheel from the separate python-any archive first, then:
+
+    python -m pip install ./<the machupx_native wheel in this directory>.whl
+
+Select the wheel for the architecture of your Python interpreter, not only the
+physical CPU. cp39-abi3 covers regular (GIL-enabled) CPython 3.9+; free-threaded
+Python, PyPy and 32-bit interpreters are not covered. NumPy >=1.24 is required.
+Linux requires glibc >=2.28 (not Alpine/musl); macOS requires >=10.12 on Intel or
+>=11 on ARM64, with possibly newer requirements from NumPy/SciPy. Windows needs
+a matching 64-bit Python and the Microsoft Visual C++ runtime.
+
+Verify the selected backend:
+
+    python -c "from machupX import Scene; print(Scene(backend='rust').backend_info)"
+
+Scene defaults to auto: Rust when installed, Python otherwise. Explicit rust
+does not silently fall back. The numerical Rust kernels are not a full solver.
+"""
+
+
+def bundle(target, wheels, out, sdist=None, revision=None):
+    wheels = [Path(p) for p in wheels]
+    if len(wheels) != 1:
+        raise ValueError("each bundle must contain exactly one wheel")
+    wheel_info = validate_wheel(wheels[0], target)
+    payload = list(wheels)
+    if target == "python":
+        if sdist is None or not Path(sdist).is_file():
+            raise ValueError("Python bundle requires its source distribution")
+        payload.append(Path(sdist))
+    if revision is None:
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    name = "MachUpX-{version}-{kind}-{target}".format(
+        version=VERSION, kind="python" if target == "python" else "rust",
+        target="any" if target == "python" else target)
+    suffix = ".zip" if target == "python" or target.startswith("windows") else ".tar.gz"
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    destination = out / (name + suffix)
+    manifest = {"release": "v" + VERSION, "revision": revision, "target": target,
+                "wheel": wheel_info,
+                "files": {p.name: sha256(p) for p in payload}}
+    with tempfile.TemporaryDirectory() as temporary:
+        stage = Path(temporary) / name
+        stage.mkdir()
+        for p in payload:
+            (stage / p.name).write_bytes(p.read_bytes())
+        (stage / "LICENSE").write_bytes((ROOT / "LICENSE").read_bytes())
+        (stage / "INSTALL.txt").write_text(install_text(target), encoding="utf-8")
+        (stage / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        if suffix == ".zip":
+            with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                for p in sorted(stage.iterdir()):
+                    archive.write(p, arcname=name + "/" + p.name)
+        else:
+            with tarfile.open(destination, "w:gz") as archive:
+                archive.add(stage, arcname=name)
+    print(destination)
+    return destination
+
+
+def finalize(directory):
+    directory = Path(directory)
+    names = {p.name for p in directory.iterdir() if p.is_file()}
+    expected = {"MachUpX-" + VERSION + "-python-any.zip",
+                "machupx-" + VERSION + "-py3-none-any.whl",
+                "machupx-" + VERSION + ".tar.gz",
+                "machupx_native-" + VERSION + ".tar.gz",
+                "MachUpX-" + VERSION + "-source.tar.gz"}
+    for target in TARGETS:
+        suffix = ".zip" if target.startswith("windows") else ".tar.gz"
+        expected.add("MachUpX-" + VERSION + "-rust-" + target + suffix)
+    if names != expected:
+        raise ValueError("incomplete/unexpected release assets: missing={}, extra={}".format(
+            sorted(expected - names), sorted(names - expected)))
+    checksums = "".join(sha256(directory / n) + "  " + n + "\n" for n in sorted(names))
+    (directory / "SHA256SUMS").write_text(checksums, encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    subs = parser.add_subparsers(dest="command", required=True)
+    check = subs.add_parser("check")
+    check.add_argument("--tag")
+    pack = subs.add_parser("bundle")
+    pack.add_argument("--target", required=True, choices=["python"] + list(TARGETS))
+    pack.add_argument("--wheel", required=True, nargs="+", type=Path)
+    pack.add_argument("--sdist", type=Path)
+    pack.add_argument("--out", required=True, type=Path)
+    finish = subs.add_parser("finalize")
+    finish.add_argument("directory", type=Path)
+    args = parser.parse_args()
+    if args.command == "check":
+        check_versions(args.tag)
+    elif args.command == "bundle":
+        bundle(args.target, args.wheel, args.out, args.sdist)
+    else:
+        finalize(args.directory)
+
+
+if __name__ == "__main__":
+    main()
