@@ -2,6 +2,10 @@
 
 [报告目录](README.md)
 
+> **历史阶段：`96f754a`，221 项 pytest。** 这里的“两内核”是 Rust 迁移范围，
+> 不代表后续整体优化范围或最新测试数量。`942a5d6` 已包含四轮优化和扫描 API，652 项通过；
+> `v2.8.0` 发布版本 `b3b4318` 为 664 项。见 [完整实现与验收现状](05_release_validation_and_current_status.md)。
+
 **首轮正式重构已完成。** Jacobian 与尾涡影响矩阵已通过正式 PyO3 接口接入 Scene。翼型插值缓存独立开关。常规单机 N=200/400/800 的重复求解实测加速 **2.20/2.68/3.00 倍**。
 
 默认 `auto`：安装扩展时两个内核用 Rust，未安装时用 NumPy。显式 Rust 模式不回退。几何、残差、Newton 流程、配平、导数和 NumPy/LAPACK 求解保留。
@@ -15,6 +19,9 @@
 前两轮基准显式关闭这三项，历史计时不变。本轮分别测试延迟准备、查询批量、静态权重及组合，
 区分普通求解、已收敛的不变状态和改变状态的热启动。
 [第三轮实现、验收和性能结果](03_lazy_jacobian_and_airfoil_queries.md)。
+
+第四轮增加 `SweepRunner` / `run_design_sweeps` 的 Scene/进程池复用与独立工况并行，
+详见 [第四轮完整报告](04_scene_reuse_and_parallel_sweeps.md)。各轮测试与计时仍按历史阶段分别归属。
 
 ## 1. 已实施的接口
 
@@ -30,7 +37,7 @@
 生产代码没有 AST 语句替换或 ctypes ABI。未修改已安装的 airfoil_db 源码。
 [旧实验](../rust_assessment/README.md) 已归档；旧补丁入口检测到正式接口时直接停止。
 
-用法：
+以下是包含后续优化开关的发布版本用法，不是 `96f754a` 的原样接口快照：
 
 ```python
 import machupX as MX
@@ -49,7 +56,7 @@ reference = MX.Scene(scene_input, backend="python", airfoil_cache=False,
 ```
 
 可选模式为 `python`、`rust_jacobian`、`rust_trailing`、`rust`、`auto`。
-构造参数优先于同名 `solver` 配置。CLI 直接读取后端、缓存和两个求解优化配置。
+构造参数优先于同名 `solver` 配置。CLI 直接读取后端、缓存和上述求解优化配置。
 
 [安装与完整使用说明](../../docs/source/rust_backend.rst)
 
@@ -59,7 +66,7 @@ reference = MX.Scene(scene_input, backend="python", airfoil_cache=False,
 - 原有 63 项在下列 **7 种配置**中逐组通过。每组都包括真实 CLI 子进程。
 - Rust core **7 项 release 测试通过**。Clippy `--all-targets -- -D warnings` 通过。
 - 实际卸载扩展后，默认 `auto` 使用 Python；**160 项通过、61 项 Rust 专用测试跳过**。
-- 扩展随后恢复安装。当前 `.venv-bench` 使用正式 release wheel。
+- 首轮验收结束时扩展已恢复安装，当时 `.venv-bench` 使用正式 release wheel；这不是对后续环境状态的断言。
 - Python/扩展分别生成 wheel 和 sdist。扩展 sdist 在项目内另行解包并成功重新构建。
 
 | 原有回归配置 | 结果 |
@@ -161,6 +168,9 @@ matplotlib 仍被 airfoil_db 依赖，本轮没有把绘图链路拆成可选安
 本轮没有迁移几何初始化，也没有重新实现 LAPACK。
 
 ## 5. 复现
+
+以下命令在执行时所在的源码版本上运行；在发布版本运行完整 pytest 会收集 664 项，
+不能将其输出解释为首轮 221 项验收的重跑。首轮精确代码快照以 `96f754a` 为准。
 
 ```sh
 # 在仓库根目录执行

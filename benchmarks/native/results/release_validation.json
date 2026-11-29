@@ -1,0 +1,129 @@
+{
+  "scope": "Release evidence captured from the successful v2.8.0 tag workflow; not a new performance benchmark or rerun.",
+  "validated_commit": "b3b4318480e18c59bd09275618c7f679185cbbfe",
+  "tag": "v2.8.0",
+  "captured_at_utc": "2026-11-29T02:21:04.031554+00:00",
+  "scan_version": {
+    "commit": "942a5d6",
+    "pytest_tests": 652,
+    "evidence": "sweep_throughput/validation.json"
+  },
+  "release_pytest": {
+    "tests": 664,
+    "failed": 0,
+    "skipped": 0,
+    "wall_seconds": 120.63,
+    "platform": "linux-x86_64",
+    "additional_packaging_tests": 12,
+    "command": "python -m pytest -q test --numerical-backend=rust",
+    "job_url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141194191471"
+  },
+  "rust_core": {
+    "tests": 7,
+    "failed": 0,
+    "counted_separately_from_pytest": true
+  },
+  "workflow": {
+    "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "Python distributions and Rust source",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141193981023"
+      },
+      {
+        "name": "Rust / windows-x86_64",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141194191470"
+      },
+      {
+        "name": "Rust / linux-x86_64",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141194191471"
+      },
+      {
+        "name": "Rust / macos-arm64",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141194191500"
+      },
+      {
+        "name": "Rust / macos-x86_64",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141194191505"
+      },
+      {
+        "name": "Rust / linux-aarch64",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141194191508"
+      },
+      {
+        "name": "Rust / windows-arm64",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141194191524"
+      },
+      {
+        "name": "Installed wheels / CPython 3.9",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141195911133"
+      },
+      {
+        "name": "Installed wheels / CPython 3.14",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141195911197"
+      },
+      {
+        "name": "Assemble and publish release",
+        "conclusion": "success",
+        "url": "https://github.com/weiguanght/MachUpX/actions/runs/46214058988/job/141196070608"
+      }
+    ]
+  },
+  "coverage": {
+    "native_platforms": [
+      "linux-x86_64",
+      "linux-aarch64",
+      "macos-x86_64",
+      "macos-arm64",
+      "windows-x86_64",
+      "windows-arm64"
+    ],
+    "native_platform_python": "3.11",
+    "extra_linux_python_versions": [
+      "3.9",
+      "3.14"
+    ],
+    "other_native_platforms_test_scope": "Independent numerical/spawn suite, installed wheel checks and extracted archive install/run scripts; not 664 tests on every platform.",
+    "not_covered": [
+      "all OS/Python version combinations",
+      "free-threaded Python",
+      "PyPy",
+      "32-bit",
+      "musl"
+    ]
+  },
+  "release": {
+    "url": "https://github.com/weiguanght/MachUpX/releases/tag/v2.8.0",
+    "distribution_assets_sha256_verified": 11,
+    "checksum_file_sha256": "96c18ddc14ef069374dce7de8ad7a018f6d4328cf798848f98f315e5e7429f17",
+    "platform_archive_payload": "Both Python and native wheels, installers, quickstart and Chinese guide; dependencies downloaded online."
+  },
+  "scan_benchmark_code_fingerprints": {
+    "all_match": true,
+    "matched_source_sha256": {
+      "machupX/__init__.py": "78def78c82906bf0bb7646c0024c0ede67fd1fd9838811d14399606868a52d75",
+      "machupX/sweep.py": "0b4c09e8d570c67f5484ecd6d20cfc0066e048fb9c31da1ed79950f399fc0a2a",
+      "machupX/scene.py": "1bbb37a88367e091dbb00f1a0a45010825ba6d6c2849afe19fc449430ecb7efc",
+      "machupX/airplane.py": "e78ecbde0acf224424fd36feff90f67d1409a0060f9d4890f2c2b10eae2d749d",
+      "machupX/wing_segment.py": "3a934eaf2bd2e24ff8bdd12a76840046ae72f32b4614d68ef78eea0db3b98a48",
+      "machupX/_airfoil.py": "ee621b0c63593a9176a36d97b034f0dd0b0a837eb1c0e48ef9f65847cd1b9cf4",
+      "machupX/_backends.py": "d1e7da5b82040dfa3c70eb209c99800df3e0db180ab711e49d9f461a777df078",
+      "machupX/_numerics.py": "db828d77456b1b9262cd7fe1f6f6a760ff687ff743592625253a1428883b8d84",
+      "machupX/_induced_velocity.py": "391e9971ca8723f78f02f33ba6ee64ff8d4a08b7581591debf93068ab5c12243",
+      "benchmarks/native/sweep_throughput.py": "da36de24a93aad2dfddb19b97131fce94de18acfd4d0b56769df2fa13dc02d28",
+      "benchmarks/native/models.py": "a05f16e11afbc38dd7cb187541add95bd9d7aea2ce0596021cec1ec2c64d2f60"
+    },
+    "note": "Only the source_sha256 map was compared, not historical supporting documentation fingerprints. No new timings were measured."
+  }
+}

@@ -2,6 +2,9 @@
 
 [报告目录](README.md)
 
+> 历史阶段：`ea21cb9`，本轮累计 387 项 pytest。后续累计为 591 / 652 / 664；
+> 本文保留第二轮对照条件和原始数据。[完整实现与验收现状](05_release_validation_and_current_status.md)。
+
 **两项优化已完成。** Rust 后端下，单机 N=200/400/800 的组合优化分别降低求解耗时 **15.22% / 16.11% / 15.92%**。两个开关独立，关闭后保留首轮求解路径。Rust 内核及原生 API 不变，Python 运行依赖仍为 5 项。
 
 ## 1. 实施范围
@@ -45,7 +48,10 @@ early_only = Scene(scene_input, backend="auto", airfoil_cache=True,
 
 CLI 对应配置为 `solver.induced_velocity` 和 `solver.early_stop`。
 前者只接受 `"einsum"` / `"packed"`，后者必须为布尔值。
-如需完整首轮重构前对照，另设 `backend="python", airfoil_cache=False`。
+以上示例突出本轮两个开关。在包含第三轮改动的源码上复现第二轮配置，还需为基线和候选
+同时设置 `lazy_jacobian=False, airfoil_batch=False, airfoil_span_cache=False`；
+如需完整首轮重构前对照，再设 `backend="python", airfoil_cache=False`。
+正式 `solve_optimizations.py` 已显式关闭这三个后续开关。
 
 ## 3. 正确性验收
 
@@ -129,6 +135,8 @@ N800 单独布局降低 **9.15%**，单独提前退出降低 **6.54%**。组合�
 
 ## 5. 复现
 
+完整 pytest 的数量随执行版本变化；本轮历史 387 项对应 `ea21cb9`，不是发布版本的数量。
+
 ```sh
 # 从项目目录执行，缓存留在项目内
 export MPLBACKEND=Agg MPLCONFIGDIR="$PWD/.venv-bench/cache/matplotlib"
@@ -144,6 +152,7 @@ export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
   test/airplane_tests test/main_tests test/scene_tests test/wing_segment_tests \
   --numerical-backend=rust --airfoil-cache=off \
   --induced-velocity=packed --early-stop=off \
+  --lazy-jacobian=off --airfoil-batch=off --airfoil-span-cache=off \
   --basetemp=.venv-bench/cache/pytest/solver-one-mode
 
 .venv-bench/bin/python -B benchmarks/native/solve_optimizations.py --repeat 7 --warmup 2
