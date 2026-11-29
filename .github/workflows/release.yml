@@ -92,7 +92,7 @@ jobs:
             target: x86_64-apple-darwin
             deployment: "10.12"
           - platform: macos-arm64
-            os: macos-14
+            os: macos-15
             target: aarch64-apple-darwin
             deployment: "11.0"
           - platform: windows-x86_64
