@@ -162,6 +162,7 @@ def bundle(target, wheels, out, sdist=None, revision=None):
         (stage / "INSTALL.txt").write_text(install_text(target), encoding="utf-8")
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         if target != "python":
+            (stage / "README_zh-CN.md").write_text(quickguide(target), encoding="utf-8")
             installer = (ROOT / "tools/install_release.py").read_text(encoding="utf-8")
             installer = installer.replace("@TARGET@", target).replace("@VERSION@", VERSION)
             (stage / "install.py").write_text(installer, encoding="utf-8")
@@ -199,6 +200,36 @@ def launchers(target):
               if target.startswith("macos") else 'exit $?\n')
     return {"install" + suffix: header + 'python3 ./install.py\n' + footer,
             "run" + suffix: header + '"./.venv/bin/python" ./quickstart.py "$@"\n' + footer}
+
+
+def quickguide(target):
+    steps = ("双击 `install.cmd`，安装成功后双击 `run.cmd`。" if target.startswith("windows") else
+             "双击 `install.command`，安装成功后双击 `run.command`。如被系统限制，"
+             "在该目录的终端执行 `sh install.command` / `sh run.command`。" if target.startswith("macos") else
+             "在该目录的终端执行 `sh install.sh`，安装成功后执行 `sh run.sh`。")
+    return """# MachUpX {version} 快速开始（{target}）
+
+本包已经包含 Python 主程序和对应平台的 Rust 加速模块，不需要自己配对或编译。
+
+1. 安装与本包架构匹配的常规 **64 位 CPython 3.9+**（不是 free-threaded/PyPy）。
+   x86_64 指 Intel/AMD 64 位，ARM64/aarch64 指 ARM 64 位。Windows 安装 Python 时建议勾选加入 PATH。
+2. 将压缩包**完整解压**到有写权限的目录，不要在压缩包预览窗口直接运行。
+3. {steps}
+
+安装器在当前目录创建 `.venv`，自动安装两个 wheel 并联网下载 NumPy/SciPy 等依赖，
+不修改系统 Python。Linux 如缺少 venv，请先安装系统的 python3-venv 包。
+安装需要网络；失败时先查看窗口中的错误并排除问题，再重新运行安装脚本。
+运行脚本不带参数时执行小机翼算例。可在终端给运行脚本传入自己的 input.json。
+
+自己的 Python 脚本应使用本目录的 `.venv/bin/python`，Windows 使用
+`.venv\\Scripts\\python.exe`；也可在 IDE 中选择该解释器。安装后不要移动目录，
+因为虚拟环境不可移植；删除整个解压目录即可卸载。
+
+这里不包含 Python 解释器和第三方运行依赖，不是完全离线的可执行应用。
+Linux 需要 glibc >=2.28，macOS 需要 Intel >=10.12 / ARM64 >=11，
+Windows 需要对应架构的 Visual C++ runtime；科学计算依赖可能要求更新的系统。
+更详细的兼容范围和手动安装方式见 INSTALL.txt。
+""".format(version=VERSION, target=target, steps=steps)
 
 
 def finalize(directory):

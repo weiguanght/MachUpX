@@ -52,6 +52,7 @@ def test_bundles_contain_separate_payload_and_checksums(tmp_path, target):
     assert (sdist.name in content) == (target == "python")
     assert "INSTALL.txt" in content and "LICENSE" in content
     if target != "python":
+        assert "README_zh-CN.md" in content
         assert "machupx-2.8.0-py3-none-any.whl" in content
         assert "install.py" in content and "quickstart.py" in content
         assert target.encode() in content["install.py"]

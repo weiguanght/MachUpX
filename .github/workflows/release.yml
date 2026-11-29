@@ -130,9 +130,10 @@ jobs:
         run: python "$GITHUB_WORKSPACE/tools/release_smoke.py" --native
       - name: Independent numerical and spawn regression tests
         run: |
-          python -m pytest -q test/numerics_tests --numerical-backend=rust
           if [ "${{ matrix.platform }}" = linux-x86_64 ]; then
             python -m pytest -q test --numerical-backend=rust
+          else
+            python -m pytest -q test/numerics_tests --numerical-backend=rust
           fi
       - name: Package Python and native extension together with installers
         run: python tools/release.py bundle --target ${{ matrix.platform }} --wheel native-dist/*.whl python-dist/*.whl --out release
