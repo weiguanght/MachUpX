@@ -1,13 +1,14 @@
 """MachUpX: An implementation of the Goates-Hunsaker generalized numerical lifting-line algorithm."""
 
 from setuptools import setup
-import os
-import sys
+from pathlib import Path
 
 setup(name = 'MachUpX',
-    version = '2.7.2',
+    version = '2.8.0',
     description = "MachUpX: An implementation of the Goates-Hunsaker generalized numerical lifting-line algorithm.",
-    url = 'https://github.com/usuaero/MachUpX',
+    long_description = Path(__file__).with_name('README.md').read_text(encoding='utf-8'),
+    long_description_content_type = 'text/markdown',
+    url = 'https://github.com/weiguanght/MachUpX',
     author = 'usuaero',
     author_email = 'doug.hunsaker@usu.edu',
     install_requires = ['numpy>=1.18', 'scipy>=1.4', 'matplotlib', 'numpy-stl', 'airfoil_db>=1.4.3'],

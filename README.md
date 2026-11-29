@@ -16,6 +16,15 @@ Documentation can be found at [ReadTheDocs](https://machupx.readthedocs.io). Ple
 
 ### Optional Rust backend
 
+Ready-to-install platform packages are available in the
+[v2.8.0 refactor release](https://github.com/weiguanght/MachUpX/releases/tag/v2.8.0).
+Each Linux/macOS/Windows x86_64 or ARM64 archive includes **both** the Python and
+Rust wheels, an installer that creates a virtual environment and downloads
+dependencies, and a runnable example. Install matching regular CPython 3.9+
+first; no Rust compiler or manual package pairing is needed. A standalone
+Python wheel remains an optional download. These are not full offline environments. See the
+[release installation and support matrix](docs/releases/v2.8.0.md).
+
 `Scene(input, backend="auto", airfoil_cache=True)` retains the Python API. With
 the separately installed `machupx-native` extension, `auto` uses Rust for Jacobian
 and trailing-vortex matrix assembly. Without it, `auto` uses NumPy. Explicit

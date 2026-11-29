@@ -1,6 +1,6 @@
 [package]
 name = "machupx-native"
-version = "0.1.0"
+version = "2.8.0"
 edition = "2021"
 license = "MIT"
 description = "Optional PyO3 numerical backend for MachUpX"

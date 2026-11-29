@@ -7,6 +7,7 @@ MachUpX
 
    introduction
    installation
+   releases
    rust_backend
    user_interface
    creating_input_files
