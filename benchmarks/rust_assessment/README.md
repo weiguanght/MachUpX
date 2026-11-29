@@ -2,6 +2,10 @@
 
 **归档：本目录记录正式重构前、提交 `9935476` 上的隔离实验。原有 AST/ctypes 补丁入口不用于当前业务源码。当前接口、测试和性能结果见 [正式重构](../native/README.md)。**
 
+> 这不是完整实现的最新报告。`942a5d6` 已有 packed BLAS、early stop、lazy Jacobian、
+> 翼型批量/展向缓存及 `SweepRunner` / `run_design_sweeps`，累计 652 项 pytest；
+> 已发布的 `v2.8.0` / `b3b4318` 为 664 项。[完整现状与版本化验收证据](../native/05_release_validation_and_current_status.md)。
+
 本目录实现两个 float64 Rust 内核，并通过独立进程验证局部替换收益。**不修改 MachUpX 业务源码或安装包文件。**
 
 - Jacobian：替换原版 NumPy 的组装语句，保留 Python Newton 流程和 NumPy/LAPACK 求解。
@@ -129,7 +133,7 @@ MACHUPX_ASSESSMENT_AIRFOIL=original \
 
 `sitecustomize` 只在评估变量存在时安装内存补丁。若加载或 ABI 检查失败，进程直接失败，不会静默使用 Python。测试记录中的 Rust 调用计数包含 CLI 子进程。
 
-## 当前原型边界
+## 该历史原型的边界
 
 - 只迁移两个数值内核，不迁移求解器、翼型库、初始化、输入输出或绘图。
 - 保留原版 NumPy 广播轴，不同时修改物理模型或修复其他算法行为。

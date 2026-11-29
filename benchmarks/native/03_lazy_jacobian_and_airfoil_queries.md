@@ -2,6 +2,9 @@
 
 [报告目录](README.md)
 
+> 历史阶段：`3c74bcf`，本轮累计 591 项 pytest。扫描版本为 652 项，发布版本为 664 项；
+> 本文保留第三轮对照条件和原始数据。[完整实现与验收现状](05_release_validation_and_current_status.md)。
+
 本轮基于 `ea21cb9`，实现三个独立开关：`lazy_jacobian`、`airfoil_batch`、`airfoil_span_cache`。
 三个开关默认启用，构造参数优先于同名 `solver` JSON 配置；可以逐项关闭对照。
 保留 `auto`/Python/Rust 后端选择，不新增运行依赖，不修改 Rust 内核或原生 API，无需重建 Rust 扩展。

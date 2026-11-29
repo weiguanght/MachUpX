@@ -38,6 +38,9 @@ it with the preceding implementation. See the [independent evaluation](benchmark
 
 See [backend installation, configuration and independent tests](docs/source/rust_backend.rst)
 and the [assessment and optimization reports](benchmarks/native/README.md).
+The [complete implementation and validation status](benchmarks/native/05_release_validation_and_current_status.md)
+distinguishes the two Rust kernels from later BLAS, solver, airfoil and scan
+optimizations: 652 pytest tests at `942a5d6`, then 664 at the v2.8.0 release.
 
 ### Independent operating-point and design scans
 

@@ -2,9 +2,14 @@
 
 > 归档评估：以下结果来自正式重构前的 `9935476`。当前正式实现及新一轮测试结果见 [正式报告](../native/README.md)。本文件保留原始实验结论。
 
+> **不要将本页原型范围当作完整实现现状。** `942a5d6` 已增加 packed BLAS、
+> `early_stop`、`lazy_jacobian`、`airfoil_batch`、`airfoil_span_cache` 以及两类扫描 API，
+> 全套 652 项通过；`v2.8.0` / `b3b4318` 新增打包测试后为 664 项。
+> [完整范围、各轮测试数量及发布证据](../native/05_release_validation_and_current_status.md)。
+
 ## 结论
 
-可以局部重构，且已经通过隔离原型验证。推荐保留 Python 的 Scene/Airplane/WingSegment、输入输出、翼型数据库接口、导数与配平流程，用 Rust 替换批量数值内核。当前两个 Rust 内核让常规单机 N=200/400/800 的重复求解分别加速 2.21/2.69/2.71 倍。
+可以局部重构，且已经通过隔离原型验证。推荐保留 Python 的 Scene/Airplane/WingSegment、输入输出、翼型数据库接口、导数与配平流程，用 Rust 替换批量数值内核。本次历史原型中的两个 Rust 内核让常规单机 N=200/400/800 的重复求解分别加速 2.21/2.69/2.71 倍。
 
 不要先重写线性方程求解器。当前线性翼型样例的主要热点是 Jacobian 组装，不是已经调用原生 LAPACK 的 `numpy.linalg.solve`。
 
@@ -30,7 +35,9 @@
 
 ## 2. Python 依赖
 
-当前 [setup.py](../../setup.py) 声明 6 个直接依赖。此次环境共安装 20 个第三方发行包，不含 pip。
+该历史提交的 [setup.py](https://github.com/weiguanght/MachUpX/blob/9935476395b205e74612b6dc53d931eb1cad8d5e/setup.py)
+声明 6 个直接依赖（当时包含 pytest）。本次原型环境共安装 20 个第三方发行包，不含 pip。
+正式重构后 pytest 已移到测试 extra，基础包为 5 项运行依赖；下表是当时的职责与建议，不是最新依赖清单。
 
 | 依赖 | 当前职责 | 局部 Rust 重构后的建议 |
 |---|---|---|
